@@ -491,7 +491,7 @@
         for (const soft of [true, false]) for (const c of cands) { const bx = boxOf([c[0], c[1]], w, h, 0, c[2]); if (inSheet(bx, Wpx, H, 1) && clear(bx, obs, 0.2) && (!soft || clear(bx, [stairBox], 0.2))) { obs.push(bx); return c; } }
         return null;
       };
-      const gTxt = 'garganta ' + inch(R.throat) + ' · oficio', gW = labelW(gTxt, 9.5);
+      const gTxt = 'garganta ' + inch(R.throat) + ' · framing', gW = labelW(gTxt, 9.5);
       const gc = place([[fp[0] + 6, fp[1] + 12, 'start'], [fp[0] - 6, fp[1] + 12, 'end'], [fp[0] + 6, fp[1] - 12, 'start'], [Wpx - 6 - gW, fp[1] + 12, 'start'], [Wpx - 6 - gW, fp[1] + 30, 'start'], [Wpx - 6 - gW, chipsTop - 12, 'start'], [Wpx - 6 - gW, 32, 'start'], [Wpx - 6 - gW, 50, 'start'], [6, 14, 'start']], gW, 15.5);
       if (gc) b += label([gc[0], gc[1]], gTxt, P, { size: 9.5, fill: R.band === 'ideal' ? P.ok : P.craft, anchor: gc[2] });
       const mid = T([G.t * 4, G.r * 4 - G.d, 0]);
