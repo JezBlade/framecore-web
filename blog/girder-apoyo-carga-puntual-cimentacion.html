@@ -209,6 +209,16 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -344,11 +354,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler -->

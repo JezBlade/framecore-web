@@ -293,6 +293,11 @@
   .trio .tarjeta .cap { aspect-ratio:auto 682 / 574; height:auto; }
   /* La forma de cada etiqueta, más marcada: se tiene que distinguir sin el color. */
   .etq > span[aria-hidden] { font-size:15px; font-weight:700; line-height:1; }
+  /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+  .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+  .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+  footer:not(.foot) nav { row-gap:20px; }
+  footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
 </style>
 </head>
 <body>
@@ -470,11 +475,13 @@
     <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
     <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
     <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+    <a href="https://www.facebook.com/framecoreapp">Facebook</a>
     <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
+    <a href="/videos/">Videos</a>
     <a href="/blog/">Blog</a>
     <a href="/privacidad.html">Privacidad</a>
   </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- GA4 -->
