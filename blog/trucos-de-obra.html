@@ -203,6 +203,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -278,16 +307,16 @@
     </div>
 
     <div class="callout">
-        <p><strong>El método es del oficio; el número exacto es del código.</strong> El birdsmouth, el nailing schedule y los claros cambian según tu zona, tu carga y tu inspector. Aquí va el cómo y el porqué &mdash; el número duro lo confirmas siempre contra tu plano y el code de tu condado.</p>
+        <p><strong>El método es del framing; el número exacto es del código.</strong> El birdsmouth, el nailing schedule y los claros cambian según tu zona, tu carga y tu inspector. Aquí va el cómo y el porqué &mdash; el número duro lo confirmas siempre contra tu plano y el code de tu condado.</p>
     </div>
 
     <div class="sigue">
-        <p>¿Se te atravesó una palabra que no cuadra con la del plano? El <a href="glosario-obra.html">glosario del oficio</a> la traduce pa que tú, el plano y el inspector hablen de la misma pieza. Y si quieres seguir afilando, <a href="recursos-framero.html">dónde aprende la banda</a> trae los canales y los maestros que sí valen el tiempo. Y pa el porqué de fondo, el <a href="load-path-continuo-cadena-techo-fundacion.html">load path continuo</a>: ahí se ve por qué cada truco importa más de lo que parece.</p>
+        <p>¿Se te atravesó una palabra que no cuadra con la del plano? El <a href="glosario-obra.html">glosario del framero</a> la traduce pa que tú, el plano y el inspector hablen de la misma pieza. Y si quieres seguir afilando, <a href="recursos-framero.html">dónde aprende la banda</a> trae los canales y los maestros que sí valen el tiempo. Y pa el porqué de fondo, el <a href="load-path-continuo-cadena-techo-fundacion.html">load path continuo</a>: ahí se ve por qué cada truco importa más de lo que parece.</p>
     </div>
 
     <div class="cta-card">
         <h3>El número, sin adivinar</h3>
-        <p>FrameCore te saca el rafter, el header, la escalera y el cut list con los códigos IRC 2018 aplicados a tu zona &mdash; antes de que cortes. En el español del oficio, 100% off-line.</p>
+        <p>FrameCore te saca el rafter, el header, la escalera y el cut list con los códigos IRC 2018 aplicados a tu zona &mdash; antes de que cortes. En español de framero, 100% off-line.</p>
         <a href="../">Conoce FrameCore</a>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.loomframing.app&amp;referrer=utm_source%3Dloomframing.com%26utm_medium%3Dblog%26utm_campaign%3Dtarjeta-play%26utm_content%3Dtrucos-de-obra" target="_blank" rel="noopener" data-play-slug="trucos-de-obra">Bájala de Google Play: FrameCore, gratis y 100% offline</a>
     </div>
@@ -299,11 +328,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

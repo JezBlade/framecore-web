@@ -206,6 +206,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -226,7 +255,7 @@
     <a class="volver" href="./">&larr; Blog del Framero</a>
     <h1>Por Qué lo Hacemos Bien</h1>
     <p class="sub">Cada movida del framing tiene su razón — y casi siempre es que alguien salga vivo. El qué, el cómo, y sobre todo el porqué.</p>
-    <p class="meta">Seguridad y oficio &middot; el porqué de cada cosa &middot; 9 min de lectura</p>
+    <p class="meta">Seguridad y framing &middot; el porqué de cada cosa &middot; 9 min de lectura</p>
 </div></div>
 
 <article class="article">
@@ -319,16 +348,16 @@
     </section>
 
     <div class="callout">
-        <p><strong>Todo tiene su razón de ser.</strong> El inspector no inspecciona por fregar, y el plano no lo pide por capricho: cada cosa que exige el código es una lección que alguien aprendió a lo caro, pa' que no le vuelva a pasar a nadie. Cuando el papel te pide algo, atrás hay un porqué — y casi siempre es la seguridad. FrameCore no te contesta nomás "porque lo pide el inspector": te explica por qué te lo pide, pa' que lo hagas bien aunque nadie te esté viendo. Una casa es donde va a vivir gente; hacerlo bien es cuidarla sin siquiera conocerla. Ese es el oficio, y ese es el orgullo.</p>
+        <p><strong>Todo tiene su razón de ser.</strong> El inspector no inspecciona por fregar, y el plano no lo pide por capricho: cada cosa que exige el código es una lección que alguien aprendió a lo caro, pa' que no le vuelva a pasar a nadie. Cuando el papel te pide algo, atrás hay un porqué — y casi siempre es la seguridad. FrameCore no te contesta nomás "porque lo pide el inspector": te explica por qué te lo pide, pa' que lo hagas bien aunque nadie te esté viendo. Una casa es donde va a vivir gente; hacerlo bien es cuidarla sin siquiera conocerla. Ese es el jale, y ese es el orgullo.</p>
     </div>
 
     <div class="sigue">
-        <p>Si el porqué te prendió, la otra mitad es cuidarte a ti: <a href="volver-a-casa-entero.html">volver a casa entero</a> trae los cuatro que más matan en la construcción y cómo esquivarlos. Y si quieres ver el oficio bien hecho en una pieza que nadie va a mirar jamás, ahí está el <a href="fire-blocking-wood-framing.html">fire blocking</a>, la chamba invisible que salva vidas. Y pa entender cómo se sostiene la casa completa, el <a href="load-path-continuo-cadena-techo-fundacion.html">load path continuo</a>.</p>
+        <p>Si el porqué te prendió, la otra mitad es cuidarte a ti: <a href="volver-a-casa-entero.html">volver a casa entero</a> trae los cuatro que más matan en la construcción y cómo esquivarlos. Y si quieres ver el trabajo bien hecho en una pieza que nadie va a mirar jamás, ahí está el <a href="fire-blocking-wood-framing.html">fire blocking</a>, la chamba invisible que salva vidas. Y pa entender cómo se sostiene la casa completa, el <a href="load-path-continuo-cadena-techo-fundacion.html">load path continuo</a>.</p>
     </div>
 
     <div class="cta-card">
         <h3>El porqué de cada cosa, en tu bolsa</h3>
-        <p>El Manual del Framer de FrameCore trae el qué, el cómo y el porqué de cada movida del oficio — el código traducido a nuestro idioma, con el número exacto, y que jala off-line. No solo qué pide el papel: por qué te lo pide.</p>
+        <p>El Manual del Framer de FrameCore trae el qué, el cómo y el porqué de cada movida del framing — el código traducido a nuestro idioma, con el número exacto, y que jala off-line. No solo qué pide el papel: por qué te lo pide.</p>
         <a href="../">Conoce FrameCore</a>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.loomframing.app&amp;referrer=utm_source%3Dloomframing.com%26utm_medium%3Dblog%26utm_campaign%3Dtarjeta-play%26utm_content%3Dpor-que-lo-hacemos-bien" target="_blank" rel="noopener" data-play-slug="por-que-lo-hacemos-bien">Bájala de Google Play: FrameCore, gratis y 100% offline</a>
     </div>
@@ -340,11 +369,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

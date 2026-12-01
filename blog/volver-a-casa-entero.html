@@ -206,6 +206,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -294,7 +323,7 @@
 
     <div class="cta-card">
         <h3>Del lado del que suda</h3>
-        <p>FrameCore es la herramienta del framer — el oficio con su porqué, en tu idioma y que jala off-line. Hecha por gente que respeta al que levanta la casa y quiere que vuelva entero a la suya.</p>
+        <p>FrameCore es la herramienta del framer — el framing con su porqué, en tu idioma y que jala off-line. Hecha por gente que respeta al que levanta la casa y quiere que vuelva entero a la suya.</p>
         <a href="../">Conoce FrameCore</a>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.loomframing.app&amp;referrer=utm_source%3Dloomframing.com%26utm_medium%3Dblog%26utm_campaign%3Dtarjeta-play%26utm_content%3Dvolver-a-casa-entero" target="_blank" rel="noopener" data-play-slug="volver-a-casa-entero">Bájala de Google Play: FrameCore, gratis y 100% offline</a>
     </div>
@@ -306,11 +335,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

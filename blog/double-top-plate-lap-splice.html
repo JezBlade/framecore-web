@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Double top plate, lap splice y top plate offset sin adivinar: 24 pulgadas mínimo de desfase, estándar de 4 pies y 8 clavos 16d explicados en el español del oficio.">
+    <meta name="description" content="Double top plate, lap splice y top plate offset sin adivinar: 24 pulgadas mínimo de desfase, estándar de 4 pies y 8 clavos 16d explicados en español de framero.">
     <meta name="author" content="FrameCore">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://loomframing.com/blog/double-top-plate-lap-splice.html">
     <meta property="og:title" content="Double top plate: las reglas del lap splice">
-    <meta property="og:description" content="La regla del double top plate y el lap splice, con el top plate offset y el porqué del oficio explicados claro y al grano.">
+    <meta property="og:description" content="La regla del double top plate y el lap splice, con el top plate offset y el porqué del framing explicados claro y al grano.">
     <meta property="og:image" content="https://loomframing.com/assets/og-framecore-1200x630.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -23,10 +23,10 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"Double Top Plate: las reglas del lap splice — el código en tu idioma, con el porqué","inLanguage":"es","author":{"@type":"Organization","name":"FrameCore","description":"Hecha por un framero en Idaho"},"publisher":{"@type":"Organization","name":"FrameCore","alternateName":"Loom Framing"},"description":"Double top plate, lap splice, IRC R602.3.2 y top plate offset explicados en el español del oficio.","keywords":["double top plate","lap splice","IRC R602.3.2","top plate offset","cap plate splice"],"datePublished":"2026-08-10","dateModified":"2026-11-10","mainEntityOfPage":"https://loomframing.com/blog/double-top-plate-lap-splice.html"}
+    {"@context":"https://schema.org","@type":"Article","headline":"Double Top Plate: las reglas del lap splice — el código en tu idioma, con el porqué","inLanguage":"es","author":{"@type":"Organization","name":"FrameCore","description":"Hecha por un framero en Idaho"},"publisher":{"@type":"Organization","name":"FrameCore","alternateName":"Loom Framing"},"description":"Double top plate, lap splice, IRC R602.3.2 y top plate offset explicados en español de framero.","keywords":["double top plate","lap splice","IRC R602.3.2","top plate offset","cap plate splice"],"datePublished":"2026-08-10","dateModified":"2026-11-10","mainEntityOfPage":"https://loomframing.com/blog/double-top-plate-lap-splice.html"}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto overlap necesita el lap splice del top plate?","acceptedAnswer":{"@type":"Answer","text":"El IRC 2018 (R602.3.2) pide mínimo 24\" de desfase entre juntas; el estándar del oficio es 4 pies."}},{"@type":"Question","name":"¿Los splices deben caer sobre un stud?","acceptedAnswer":{"@type":"Answer","text":"El código dice explícito que no es obligatorio (\"joints need not occur over studs\") — ponerlos sobre stud es preferencia de oficio que da apoyo directo bajo la junta."}},{"@type":"Question","name":"¿Cuántos clavos lleva el lap?","acceptedAnswer":{"@type":"Answer","text":"Mínimo 8 clavos 16d en el área del traslape a cada lado de la junta (Table R602.3(1))."}}]}
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto overlap necesita el lap splice del top plate?","acceptedAnswer":{"@type":"Answer","text":"El IRC 2018 (R602.3.2) pide mínimo 24\" de desfase entre juntas; el estándar del framing es 4 pies."}},{"@type":"Question","name":"¿Los splices deben caer sobre un stud?","acceptedAnswer":{"@type":"Answer","text":"El código dice explícito que no es obligatorio (\"joints need not occur over studs\") — ponerlos sobre stud es preferencia de framero que da apoyo directo bajo la junta."}},{"@type":"Question","name":"¿Cuántos clavos lleva el lap?","acceptedAnswer":{"@type":"Answer","text":"Mínimo 8 clavos 16d en el área del traslape a cada lado de la junta (Table R602.3(1))."}}]}
     </script>
 
     <!-- GA4 -->
@@ -206,6 +206,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -232,20 +261,20 @@
 
 <article class="article">
     <p class="lead">Hay detalles que parecen chiquitos hasta que te toca regresar a cortar sheathing y reclavar por una junta mal puesta. <strong>El double top plate no es adorno</strong>: es el amarre de arriba, el que cose los muros para que trabajen como una sola pieza.</p>
-    <p class="lead">Por eso esta lección va al grano: lo que pide el código, lo que pide el oficio, y el porqué detrás del lap splice antes de que la madera te cobre el error.</p>
+    <p class="lead">Por eso esta lección va al grano: lo que pide el código, lo que pide el framing, y el porqué detrás del lap splice antes de que la madera te cobre el error.</p>
 
     <section class="group">
         <h2>La lección, al pie de la letra</h2>
         <p class="group-note">Sin rebotarla ni maquillarla: así se habla en el jale cuando el top plate sí va haciendo su chamba.</p>
-        <p class="answer-first">Respuesta corta: el código (IRC 2018 R602.3.2) pide mínimo 24" de desfase entre juntas del double top plate, con 8 clavos 16d en el lap a cada lado de la junta. El estándar del oficio: 4 pies de desfase.</p>
+        <p class="answer-first">Respuesta corta: el código (IRC 2018 R602.3.2) pide mínimo 24" de desfase entre juntas del double top plate, con 8 clavos 16d en el lap a cada lado de la junta. El estándar del framing: 4 pies de desfase.</p>
 
         <div class="lesson-card">
             <p class="question">El splice del double top plate — ¿a cuántas pulgadas lo desfasas del de abajo?</p>
             <p>El top plate doble es lo que amarra la casa por arriba: el de abajo se clava a los studs, y el cap plate se clava encima y hace lap sobre los muros que cruzan. Ahí está el amarre — si lo haces bien.</p>
-            <p>La regla: el código (IRC R602.3.2) pide mínimo 24" de desfase entre juntas del plate de abajo y las del cap. El estándar del oficio: 4 pies. Juntas encimadas = un plate cortado en ese punto, sin continuidad de tensión — un muro que se siente de dos piezas.</p>
+            <p>La regla: el código (IRC R602.3.2) pide mínimo 24" de desfase entre juntas del plate de abajo y las del cap. El estándar del framing: 4 pies. Juntas encimadas = un plate cortado en ese punto, sin continuidad de tensión — un muro que se siente de dos piezas.</p>
             <p>El clavado del lap: mínimo 8 clavos 16d en el área del traslape, a cada lado de la junta.</p>
             <p>En esquinas y T's: el cap plate traslapa el extremo del plate del muro perpendicular. Esa es LA conexión que amarra los muros por arriba — los clavos de lado solos no aguantan fuerza lateral.</p>
-            <p>Sobre headers: el splice del cap lejos del header — el oficio pide mínimo 4 pies del borde. El header ya trabaja; no le pongas una junta encima.</p>
+            <p>Sobre headers: el splice del cap lejos del header — el framing pide mínimo 4 pies del borde. El header ya trabaja; no le pongas una junta encima.</p>
             <p>Y checa TODOS los laps antes de poner sheathing. Corregir después es cortar sheathing, jalar plate y reclavar — nadie quiere esa chamba.</p>
         </div>
     </section>
@@ -259,11 +288,11 @@
         <p class="group-note">Las dudas que más salen cuando toca amarrar el muro como se debe.</p>
         <div class="lesson-card faq-item">
             <h3>¿Cuánto overlap necesita el lap splice del top plate?</h3>
-            <p>El IRC 2018 (R602.3.2) pide mínimo 24" de desfase entre juntas; el estándar del oficio es 4 pies.</p>
+            <p>El IRC 2018 (R602.3.2) pide mínimo 24" de desfase entre juntas; el estándar del framing es 4 pies.</p>
         </div>
         <div class="lesson-card faq-item">
             <h3>¿Los splices deben caer sobre un stud?</h3>
-            <p>El código dice explícito que no es obligatorio ("joints need not occur over studs") — ponerlos sobre stud es preferencia de oficio que da apoyo directo bajo la junta.</p>
+            <p>El código dice explícito que no es obligatorio ("joints need not occur over studs") — ponerlos sobre stud es preferencia de framero que da apoyo directo bajo la junta.</p>
         </div>
         <div class="lesson-card faq-item">
             <h3>¿Cuántos clavos lleva el lap?</h3>
@@ -287,11 +316,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

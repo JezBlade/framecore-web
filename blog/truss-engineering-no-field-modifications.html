@@ -26,7 +26,7 @@
     {"@context":"https://schema.org","@type":"Article","headline":"Trusses: al truss no le pones criterio, le pones el detalle — el código en tu idioma, con el porqué","inLanguage":"es","author":{"@type":"Organization","name":"FrameCore","description":"Hecha por un framero en Idaho"},"publisher":{"@type":"Organization","name":"FrameCore","alternateName":"Loom Framing"},"description":"El truss es ingeniería armada. Un truss dañado se refuerza provisional y se reporta; el arreglo final lo autoriza la compañía. El piggyback se arriostra con un 2x4 cada 2 pies más su diagonal.","keywords":["modificar truss","reparar truss dañado","piggyback bracing","detalle del fabricante"],"datePublished":"2026-08-13","dateModified":"2026-11-10","mainEntityOfPage":"https://loomframing.com/blog/truss-engineering-no-field-modifications.html"}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo cortarle o muescarle algo a un truss para que pase un ducto o un tubo?","acceptedAnswer":{"@type":"Answer","text":"No. Cada miembro carga; cortarle uno desarma el diseño. Los pasos de ductos se planean con el truss desde el diseño, nunca con la sierra en el jale."}},{"@type":"Question","name":"Si un truss llega dañado, ¿lo refuerzo con un 2x?","acceptedAnswer":{"@type":"Answer","text":"Sí, pero provisional — para subirlo y sostenerlo seguro, porque subir uno dañado es peligroso. El arreglo que se queda lo manda la compañía de trusses: reportas el daño y ellos reparan o te mandan la ingeniería del fix (por ejemplo, un sándwich de OSB clavado a cierto patrón). Lo que le hagas antes de su aprobación es provisional."}},{"@type":"Question","name":"¿Cuánto arriostrado lleva un piggyback?","acceptedAnswer":{"@type":"Answer","text":"La regla del oficio es un espaciado, no un número: un 2x4 cada 2 pies a lo largo del cap, amarrándolo al base. No es un conteo fijo — entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Y ese lateral pide su diagonal que lo amarre, o la hilera se corre. El detalle del fabricante confirma la ingeniería de ese truss."}}]}
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo cortarle o muescarle algo a un truss para que pase un ducto o un tubo?","acceptedAnswer":{"@type":"Answer","text":"No. Cada miembro carga; cortarle uno desarma el diseño. Los pasos de ductos se planean con el truss desde el diseño, nunca con la sierra en el jale."}},{"@type":"Question","name":"Si un truss llega dañado, ¿lo refuerzo con un 2x?","acceptedAnswer":{"@type":"Answer","text":"Sí, pero provisional — para subirlo y sostenerlo seguro, porque subir uno dañado es peligroso. El arreglo que se queda lo manda la compañía de trusses: reportas el daño y ellos reparan o te mandan la ingeniería del fix (por ejemplo, un sándwich de OSB clavado a cierto patrón). Lo que le hagas antes de su aprobación es provisional."}},{"@type":"Question","name":"¿Cuánto arriostrado lleva un piggyback?","acceptedAnswer":{"@type":"Answer","text":"La regla del framing es un espaciado, no un número: un 2x4 cada 2 pies a lo largo del cap, amarrándolo al base. No es un conteo fijo — entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Y ese lateral pide su diagonal que lo amarre, o la hilera se corre. El detalle del fabricante confirma la ingeniería de ese truss."}}]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"VideoObject","name":"Leer la hoja de ingeniería del truss en el celular, en el jale","description":"La hoja de ingeniería es palabra del ingeniero: el truss no se corta ni se modifica en campo. Si algo no cuadra, primero la hoja — aquí cómo traerla en la bolsa, en el jale.","embedUrl":"https://www.youtube.com/embed/mXW9X8qPPcs","contentUrl":"https://youtube.com/shorts/mXW9X8qPPcs","thumbnailUrl":"https://i.ytimg.com/vi/mXW9X8qPPcs/oar2.jpg","uploadDate":"2026-08-18T11:10:56-07:00","publisher":{"@type":"Organization","name":"FrameCore","alternateName":"Loom Framing"}}
@@ -219,6 +219,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -273,7 +302,7 @@
             <p class="question">El piggyback: ¿por qué el truss grande cobra su cuota de arriostrado?</p>
             <p>Hay trusses tan grandes que llegan partidos: la base por un lado y el cap —el que se sienta encima— por otro. Llegan así porque enteros no caben en la carretera. Y una vez arriba, dejan de ser un truss de tabla prescriptiva: se vuelven un sistema de ingeniería.</p>
             <p>Es como el stringer de escalera muy largo que ya pide una bearing wall debajo — lo grande deja de sostenerse por regla de dedo; pide soporte y arriostrado de diseño.</p>
-            <p>Y cobra su cuota en el andamio: el cap se amarra al base con una cama de arriostrado de 2x4. La regla del oficio no es un número — es una separación: un 2x4 cada 2 pies a lo largo del cap. Fíjate en el detalle: NO es "pon ocho y ya". Entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Un número fijo miente porque el tamaño del cap cambia — la regla que no cambia es el espaciado.</p>
+            <p>Y cobra su cuota en el andamio: el cap se amarra al base con una cama de arriostrado de 2x4. La regla del framing no es un número — es una separación: un 2x4 cada 2 pies a lo largo del cap. Fíjate en el detalle: NO es "pon ocho y ya". Entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Un número fijo miente porque el tamaño del cap cambia — la regla que no cambia es el espaciado.</p>
             <p>Por eso no cuentas "los que siempre pongo": los espacías a 2 pies según el cap que te tocó, y el detalle del fabricante te confirma la ingeniería de ESE truss. La regla te da el espaciado; la hoja te confirma el resto.</p>
             <p>Y aguas con esto, que hasta al bueno se le pasa: ese 2x4 cada 2 pies NO trabaja solo. Pide su diagonal que lo amarre, o toda la hilera se corre y se pandea junta — como una escalera de mano sin nada que la detenga de lado. El lateral aguanta cada punto; el diagonal aguanta la fila entera. Van los dos, o no vale.</p>
             <p>El error del experimentado: tratar el piggyback como un truss más y arriostrarlo "como siempre". El grande pide su cuota completa — o se mueve, y ahí ya no hay vuelta.</p>
@@ -297,7 +326,7 @@
         </div>
         <div class="lesson-card faq-item">
             <h3>¿Cuánto arriostrado lleva un piggyback?</h3>
-            <p>La regla del oficio es un espaciado, no un número: un 2x4 cada 2 pies a lo largo del cap, amarrándolo al base. No es un conteo fijo — entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Y ese lateral pide su diagonal que lo amarre, o la hilera se corre. El detalle del fabricante confirma la ingeniería de ese truss.</p>
+            <p>La regla del framing es un espaciado, no un número: un 2x4 cada 2 pies a lo largo del cap, amarrándolo al base. No es un conteo fijo — entre más grande el cap, más 2x4 lleva, a la misma separación de 2 pies. Y ese lateral pide su diagonal que lo amarre, o la hilera se corre. El detalle del fabricante confirma la ingeniería de ese truss.</p>
         </div>
     </section>
 
@@ -317,11 +346,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

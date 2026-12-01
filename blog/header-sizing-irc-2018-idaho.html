@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Header sizing con la tabla en la mano: how to verify framing calculator results, cuántos jack studs lleva y el building width bien leído, en español del oficio.">
+    <meta name="description" content="Header sizing con la tabla en la mano: how to verify framing calculator results, cuántos jack studs lleva y el building width bien leído, en español de framero.">
     <meta name="author" content="FrameCore">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://loomframing.com/blog/header-sizing-irc-2018-idaho.html">
@@ -207,6 +207,35 @@
         .nav .btn { padding:0 11px; font-size:14px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+      /* Las ligas del texto: el oro oscuro de la casa, con su subrayado */
+      .article p a, .article li a { color:var(--gold-700); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+      .article p a:hover, .article li a:hover { color:var(--cafe-900); }
+      .article .sigue a { text-decoration:none; }
+      .article .callout a, .article .answer-first a, .article .move .porque.safety a { color:var(--cafe-800); }
+      /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+      .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+      .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+      footer:not(.foot) nav { row-gap:20px; }
+      footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+      /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+      .nav nav a:not(.btn)::after { inset:-12px -7px; }
+      @media (max-width: 480px) {
+        .nav .brand { margin-right:12px; }
+        .nav nav { gap:14px; }
+      }
+      @media (max-width: 410px) {
+        .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+        .nav nav { font-size:14px; }
+        .nav .btn { padding:0 11px; font-size:14px; }
+      }
+      @media (max-width: 390px) {
+        .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+        .nav .btn { padding:0 8px; }
+      }
+      @media (max-width: 359px) {
+        .nav .wrap { padding-left:12px; padding-right:12px; }
+        .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+      }
       /* ============ fin VESTIDO-BLOG ============ */
     </style>
 </head>
@@ -283,7 +312,7 @@
 
         <div class="lesson-card">
             <p>Así lo hace Header Sizing en FrameCore. Primero te pregunta si el muro es exterior o interior: el exterior carga el techo y va por nieve, con la Tabla R602.7(1), y el interior de carga sale de la R602.7(2). Luego le dices qué carga el muro, el ancho de tu casa, tu nieve y si el header va pegado al top plate o lleva cripples. Y te enseña la celda de donde salió: con techo y cielo, nieve de 50 psf y casa de 24 ft, un 2-2x10 llega a 5'-11" con 2 jacks. Si arriba van cripples, el recibo te dice la nota f: ese claro va × 0.70. Con la tabla en la mano, esa celda la checas tú: no le creas a ciegas a ninguna calculadora, tampoco a la nuestra.</p>
-            <p>Y no es solo para headers. El rafter trae el mismo trato: pitch, unit length y referencia de código visibles. Si algo cae fuera del estándar del oficio, la herramienta lo canta de frente en lugar de dárselas de santa. Y eso se puede ver sin bajar nada: en la <a href="../rafter-calculator.html">calculadora de rafters</a> de la web, cada número trae su cuenta, paso por paso.</p>
+            <p>Y no es solo para headers. El rafter trae el mismo trato: pitch, unit length y referencia de código visibles. Si algo cae fuera del estándar del framing, la herramienta lo canta de frente en lugar de dárselas de santa. Y eso se puede ver sin bajar nada: en la <a href="../rafter-calculator.html">calculadora de rafters</a> de la web, cada número trae su cuenta, paso por paso.</p>
         </div>
     </section>
 
@@ -326,11 +355,13 @@
       <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
       <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
       <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+      <a href="https://www.facebook.com/framecoreapp">Facebook</a>
       <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
       <a href="/videos/">Videos</a>
+      <a href="/blog/">Blog</a>
       <a href="/privacidad.html">Privacidad</a>
     </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- UTM handler (mirrors landing) -->

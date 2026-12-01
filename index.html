@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#faf9f7">
 <link rel="canonical" href="https://loomframing.com/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FrameCore","alternateName":["Loom Framing","Loom Framing App","FrameCore App","FrameCore Calculadora Framing"],"image":"https://loomframing.com/assets/og-framecore-1200x630.png","applicationCategory":"BusinessApplication","operatingSystem":"Android","inLanguage":"es","description":"El oficio del framing en tu teléfono: más de 10 calculadoras, Manual de más de 100 artículos con el código en tu idioma, juego de planos, cut list a PDF, checklist de inspección. IRC 2018; jala off-line. Hecha por un framero, para frameros.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Jesús (JezBlade)"},"sameAs":["https://www.facebook.com/61560599675507","https://www.linkedin.com/company/117094824","https://www.instagram.com/framecoreapp/","https://www.tiktok.com/@framecoreapp","https://www.youtube.com/@FrameCoreApp","https://www.pinterest.com/framecoreapp/","https://www.threads.com/@framecoreapp","https://play.google.com/store/apps/details?id=com.loomframing.app"],"downloadUrl":"https://play.google.com/store/apps/details?id=com.loomframing.app"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FrameCore","alternateName":["Loom Framing","Loom Framing App","FrameCore App","FrameCore Calculadora Framing"],"image":"https://loomframing.com/assets/og-framecore-1200x630.png","applicationCategory":"BusinessApplication","operatingSystem":"Android","inLanguage":"es","description":"El núcleo del framing en tu teléfono: más de 10 calculadoras, Manual de más de 100 artículos con el código en tu idioma, juego de planos, cut list a PDF, checklist de inspección. IRC 2018; jala off-line. Hecha por un framero, para frameros.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Jesús (JezBlade)"},"sameAs":["https://www.facebook.com/61560599675507","https://www.linkedin.com/company/117094824","https://www.instagram.com/framecoreapp/","https://www.tiktok.com/@framecoreapp","https://www.youtube.com/@FrameCoreApp","https://www.pinterest.com/framecoreapp/","https://www.threads.com/@framecoreapp","https://play.google.com/store/apps/details?id=com.loomframing.app"],"downloadUrl":"https://play.google.com/store/apps/details?id=com.loomframing.app"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,6 +293,30 @@
   .trio .tarjeta .cap { aspect-ratio:auto 682 / 574; height:auto; }
   /* La forma de cada etiqueta, más marcada: se tiene que distinguir sin el color. */
   .etq > span[aria-hidden] { font-size:15px; font-weight:700; line-height:1; }
+  /* El alto de toque, pa' un pulgar: crece el área que se toca, no lo que se ve */
+  .nav nav a:not(.btn), footer:not(.foot) nav a { position:relative; }
+  .nav nav a:not(.btn)::after { content:""; position:absolute; inset:-12px -4px; }
+  footer:not(.foot) nav { row-gap:20px; }
+  footer:not(.foot) nav a::after { content:""; position:absolute; inset:-10px -6px; }
+  /* La barra en teléfono: la marca y las ligas con su aire, y «Blog» con su ancho de toque */
+  .nav nav a:not(.btn)::after { inset:-12px -7px; }
+  @media (max-width: 480px) {
+    .nav .brand { margin-right:12px; }
+    .nav nav { gap:14px; }
+  }
+  @media (max-width: 410px) {
+    .nav .brand { font-size:19px; } .nav .brand svg { width:24px; height:24px; }
+    .nav nav { font-size:14px; }
+    .nav .btn { padding:0 11px; font-size:14px; }
+  }
+  @media (max-width: 390px) {
+    .nav .brand { font-size:17px; gap:5px; letter-spacing:.01em; } .nav .brand svg { width:19px; height:19px; }
+    .nav .btn { padding:0 8px; }
+  }
+  @media (max-width: 359px) {
+    .nav .wrap { padding-left:12px; padding-right:12px; }
+    .nav .brand { font-size:16px; margin-right:8px; } .nav .brand svg { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -322,7 +346,7 @@
         <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.loomframing.app&amp;referrer=utm_source%3Dloomframing.com%26utm_medium%3Dweb%26utm_campaign%3Dhome%26utm_content%3Dhero">Bájala de Google Play</a>
         <a class="btn btn-ghost" href="/rafter-calculator.html">Prueba la de rafters aquí</a>
       </div>
-      <p class="nota">Gratis · Android · off-line · en español del oficio</p>
+      <p class="nota">Gratis · Android · off-line · en español de framero</p>
     </div>
     <div class="phone-wrap">
       <div class="phone"><img src="assets/landing-hero-rafter-441.webp" width="600" height="789" fetchpriority="high" alt="La calculadora de rafters de FrameCore: un common 6/12 con run de 12 pies da 14' 5 1/2+&quot; de punta a punta"></div>
@@ -331,7 +355,7 @@
 </div>
 
 <div class="franja"><div class="wrap"><ul>
-  <li>Jala off-line</li><li>En español del oficio</li><li>Gratis en Google Play</li><li>Cada número con su porqué</li><li>Hecha por un framero</li>
+  <li>Jala off-line</li><li>En español de framero</li><li>Gratis en Google Play</li><li>Cada número con su porqué</li><li>Hecha por un framero</li>
 </ul></div></div>
 
 <section id="resuelve"><div class="wrap">
@@ -414,7 +438,7 @@
     <p>Los frameros somos más de dibujitos que de lectura. Aquí está en video.</p>
   </div>
   <div class="videos">
-    <a class="video" href="/videos/stair-stringer-throat-depth.html"><div class="thumb"><img src="https://i.ytimg.com/vi/f3Qc2cumVeQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="play"></span></div><div class="txt"><b>Escaleras: la garganta del stringer</b><span>1:14 · un número de oficio</span></div></a>
+    <a class="video" href="/videos/stair-stringer-throat-depth.html"><div class="thumb"><img src="https://i.ytimg.com/vi/f3Qc2cumVeQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="play"></span></div><div class="txt"><b>Escaleras: la garganta del stringer</b><span>1:14 · el número que pide el framing</span></div></a>
     <a class="video" href="/videos/truss-engineering-no-field-modifications.html"><div class="thumb"><img src="https://i.ytimg.com/vi/mXW9X8qPPcs/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="play"></span></div><div class="txt"><b>Leer la hoja de ingeniería del truss en el celular</b><span>En el jale</span></div></a>
     <a class="video" href="/videos/el-plano-completo-en-el-celular.html"><div class="thumb"><img src="https://i.ytimg.com/vi/jFrLY5UY3vU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="play"></span></div><div class="txt"><b>El plano completo en el celular, y el detalle que dice NTS</b><span>El visor de planos</span></div></a>
   </div>
@@ -470,11 +494,13 @@
     <a href="https://www.youtube.com/@FrameCoreApp">YouTube</a>
     <a href="https://www.tiktok.com/@framecoreapp">TikTok</a>
     <a href="https://www.instagram.com/framecoreapp/">Instagram</a>
+    <a href="https://www.facebook.com/framecoreapp">Facebook</a>
     <a href="https://www.linkedin.com/company/117094824">LinkedIn</a>
+    <a href="/videos/">Videos</a>
     <a href="/blog/">Blog</a>
     <a href="/privacidad.html">Privacidad</a>
   </nav>
-  <span>IRC 2018 · Android · © 2026 FrameCore</span>
+  <span>Android · © 2026 FrameCore</span>
 </div></footer>
 
 <!-- GA4 -->
