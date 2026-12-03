@@ -93,6 +93,10 @@
   .m.gold { border-color: var(--gold-300); background: #fffdf6; }
   .m.gold .v { color: var(--gold-700); }
   .m .s { font-family: var(--font-mono); font-size: 11px; color: var(--cafe-500); }
+  /* En el teléfono, la medida en un solo renglón: a 360 px, «15' 10 15/16"» se partía en dos. Se achica con la pantalla y cabe hasta en 320. */
+  @media (max-width: 639px) {
+    .m .v { font-size: clamp(.875rem, 4.4vw, 1.3rem); white-space: nowrap; }
+  }
 
   /* ── LA GARGANTA: la firma de la página ── */
   .garganta { border-radius: 14px; margin-top: 1rem; border: 1.5px solid; overflow: hidden; background: white; }
