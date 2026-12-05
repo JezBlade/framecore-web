@@ -190,7 +190,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de escaleras FrameCore","url":"https://loomframing.com/calculadora-de-escaleras.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculadora de escaleras gratis, en pulgadas y al dieciseisavo: risers, run, stringer cortado y cuánta garganta le queda a la zanca, con la misma cuenta de la app FrameCore.","image":"https://loomframing.com/assets/og-framecore-1200x630.png","publisher":{"@type":"Organization","name":"FrameCore"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de escaleras FrameCore","url":"https://loomframing.com/calculadora-de-escaleras.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculadora de escaleras gratis, en pulgadas y al dieciseisavo: risers, run, stringer cortado y cuánta garganta le queda a la zanca, con la misma cuenta de la app FrameCore.","image":"https://loomframing.com/assets/og-framecore-1200x630.png","publisher":{"@type":"Organization","@id":"https://loomframing.com/#organization","name":"FrameCore","url":"https://loomframing.com/","logo":"https://loomframing.com/assets/app-icon-512.png"}}
 </script>
 <!-- GA4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBQ9B5CTEK"></script>
@@ -393,17 +393,26 @@
   }
 
   var boardDepth = 11.875, boardLabel = 'Rim 11⅞';
+  // El uso de la calculadora, con el mismo molde que rafter_calc_used: una vez por
+  // visita y nomás cuando el framero teclea o escoge algo y la cuenta sale. Al cargar
+  // la página y al cambiar el tamaño de la ventana corre run() solo, sin contarlo.
+  var usado = false;
+  function track() {
+    if (usado) return; usado = true;
+    try { if (typeof gtag === 'function') gtag('event', 'stair_calc_used', { lang: 'es' }); } catch (e) {}
+  }
+  function porElFramero() { if (run()) track(); }
   function chips(id, cb) {
     $(id).addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
-      cb(b); run();
+      cb(b); porElFramero();
     });
   }
   chips('treadChips', function (b) { $('tread').value = b.dataset.v; });
   chips('board', function (b) { boardDepth = parseFloat(b.dataset.d); boardLabel = b.dataset.l; });
-  ['rise', 'tread', 'target', 'opening', 'header', 'grueso'].forEach(function (id) { $(id).addEventListener('input', run); });
-  $('ajustes').addEventListener('change', run);
+  ['rise', 'tread', 'target', 'opening', 'header', 'grueso'].forEach(function (id) { $(id).addEventListener('input', porElFramero); });
+  $('ajustes').addEventListener('change', porElFramero);
   $('tread').addEventListener('input', function () {
     [].forEach.call($('treadChips').querySelectorAll('button'), function (x) { x.classList.toggle('on', medida(x.dataset.v) === medida($('tread').value)); });
   });
@@ -422,7 +431,7 @@
     var adv = [];
     if (target) adv.push('target ' + F(target)); if (opening) adv.push('opening ' + FT(opening)); if (header) adv.push('header ' + F(header));
     $('advResumen').textContent = adv.join(' · ');
-    if (rise == null || isNaN(rise) || rise <= 0) return;
+    if (rise == null || isNaN(rise) || rise <= 0) return false;
     if (tread != null && (isNaN(tread) || tread <= 0)) tread = null;
 
     var res = E.calcStairs({
@@ -494,6 +503,7 @@
     $('alts').innerHTML = res.alternatives.map(function (a) {
       return '<span class="' + (a.n === res.numRisers ? 'on' : (!a.ok ? 'no' : '')) + '">' + a.n + ' × ' + F(a.riser) + '</span>';
     }).join('');
+    return true;
   }
   var _w; window.addEventListener('resize', function () { clearTimeout(_w); _w = setTimeout(run, 120); });
   run();
