@@ -326,6 +326,9 @@
   <p data-i18n="fNote">Made by a framer in Idaho, for framers everywhere.</p>
 </footer>
 
+<!-- Las medidas se escriben con la misma función que la calculadora de escaleras:
+     como en la app (al dieciseisavo; el non va con su «+»). -->
+<script src="/assets/js/escaleras-cuenta.js"></script>
 <script>
 /* ===========================================================
    Motor del rafter: compute() y el dibujo 2D. Recibe el estado
@@ -341,18 +344,15 @@
   ];
   const MIN_BEARING = 1.5, D4_DIVISOR = 4, SIXTEENTHS = 16, EPSILON = 1e-6;
 
-  function frac16(x) {
-    const neg = x < 0; x = Math.abs(x);
-    let whole = Math.floor(x + 1e-9);
-    let f = Math.round((x - whole) * 16);
-    if (f === 16) { whole++; f = 0; }
-    let s;
-    if (f === 0) s = whole + '″';
-    else { let n = f, d = 16; while (n % 2 === 0 && d % 2 === 0) { n /= 2; d /= 2; } s = (whole > 0 ? whole + '-' : '') + n + '/' + d + '″'; }
-    return (neg ? '-' : '') + s;
-  }
-  function ftIn(x) { if (x < 12) return frac16(x); const ft = Math.floor(x / 12); return ft + '′ ' + frac16(x - ft * 12); }
-  function adviceInches(x) { return frac16(x).replace(/-(?=\d+\/\d+″$)/, ' ').replace('″', '"'); }
+  // Las medidas, como las escribe la app: al dieciseisavo, y el dieciseisavo non
+  // va con su «+» (14' 5 1/2+" y no 14′ 5-9/16″). Antes esta página traía su
+  // propia cuenta, y con los mismos datos la app y la demo decían la misma
+  // medida de dos modos. Ahora sale de la misma función que la calculadora de
+  // escaleras, que se coteja contra la app.
+  const MEDIDA = window.FrameCoreEscaleras;
+  function frac16(x) { return MEDIDA.inchFraction(x); }
+  function ftIn(x) { return MEDIDA.fmtFt(x); }
+  function adviceInches(x) { return MEDIDA.inchFraction(x); }
   const deg = r => (r * 180 / Math.PI);
   const fix = (n, d) => n.toFixed(d);
 
@@ -503,10 +503,10 @@
       noTail:'flush · no tail, same as the wall line',
       heelS:(c)=>'notch '+frac16(c.endNotch),
       okT:(r)=>'IRC '+r+' · notch OK', badT:(r)=>'IRC '+r+' · notch does NOT pass',
-      detailOv:(c,S)=>'seat notch '+frac16(c.endNotch)+(c.okD4?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/D4_DIVISOR)+') · '+frac16(c.remaining)+' left of the depth '+(c.okRem?'≥':'<')+' 3½″ (square to the edge, Fig. R802.7.1.1) · plumb HAP '+frac16(c.hap)+' · overhang '+frac16(S.overhang)+(c.okOv?' ≤ ':' > ')+'24″',
+      detailOv:(c,S)=>'seat notch '+frac16(c.endNotch)+(c.okD4?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/D4_DIVISOR)+') · '+frac16(c.remaining)+' left of the depth '+(c.okRem?'≥':'<')+' 3 1/2" (square to the edge, Fig. R802.7.1.1) · plumb HAP '+frac16(c.hap)+' · overhang '+frac16(S.overhang)+(c.okOv?' ≤ ':' > ')+'24″',
       detailFl:(c,S)=>'flush · end notch '+frac16(c.endNotch)+(c.compliant?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/4)+')',
-      fixRem:'Go up a board size or shorten the seat cut: at least 3½″ of the rafter has to stay above the notch, measured square to the edge (the plumb HAP reads bigger and fools you).',
-      fixOv:'Cut the overhang back to 24″ or support it (lookout).',
+      fixRem:'Go up a board size or shorten the seat cut: at least 3 1/2" of the rafter has to stay above the notch, measured square to the edge (the plumb HAP reads bigger and fools you).',
+      fixOv:'Cut the overhang back to 24" or support it (lookout).',
       fixD4:'Shorten the seat cut to D/4 or use a deeper rafter.',
       fixFl:'Go up a board size or shorten the seat cut: the end notch is more than ¼ of the depth.',
       adviceB:(a)=>a.kind==='shorten-or-upsize'?'Shorten the seat to '+adviceInches(a.seat)+', keeping at least 1 1/2" of bearing (R802.6), or go up to '+a.board.label+'.':a.kind==='shorten'?'Shorten the seat to '+adviceInches(a.seat)+', keeping at least 1 1/2" of bearing (R802.6).':a.kind==='upsize'?'Go up to '+a.board.label+(a.fullPass?'.':', with the seat at '+adviceInches(a.seat)+'.'):'At this pitch, D/4 leaves no 1 1/2" seat in any size: the bearing is up to the designer.',
@@ -533,10 +533,10 @@
       noTail:'a ras · sin cola, igual que a la pared',
       heelS:(c)=>'muesca '+frac16(c.endNotch),
       okT:(r)=>'IRC '+r+' · la muesca cumple', badT:(r)=>'IRC '+r+' · la muesca NO cumple',
-      detailOv:(c,S)=>'muesca del asiento '+frac16(c.endNotch)+(c.okD4?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/D4_DIVISOR)+') · queda '+frac16(c.remaining)+' del canto'+(c.okRem?' ≥ ':' < ')+'3½″ (perpendicular, Fig. R802.7.1.1) · HAP a plomo '+frac16(c.hap)+' · overhang '+frac16(S.overhang)+(c.okOv?' ≤ ':' > ')+'24″',
+      detailOv:(c,S)=>'muesca del asiento '+frac16(c.endNotch)+(c.okD4?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/D4_DIVISOR)+') · queda '+frac16(c.remaining)+' del canto'+(c.okRem?' ≥ ':' < ')+'3 1/2" (perpendicular, Fig. R802.7.1.1) · HAP a plomo '+frac16(c.hap)+' · overhang '+frac16(S.overhang)+(c.okOv?' ≤ ':' > ')+'24″',
       detailFl:(c,S)=>'a ras · muesca '+frac16(c.endNotch)+(c.compliant?' ≤ ':' > ')+'D/4 ('+frac16(S.depth/4)+')',
-      fixRem:'Sube de board o baja el seat: del canto tienen que quedar 3½″ o más, medidos perpendicular (el HAP a plomo engaña: sale más grande).',
-      fixOv:'Recorta el overhang a 24″ o métele un soporte (lookout).',
+      fixRem:'Sube de board o baja el seat: del canto tienen que quedar 3 1/2" o más, medidos perpendicular (el HAP a plomo engaña: sale más grande).',
+      fixOv:'Recorta el overhang a 24" o métele un soporte (lookout).',
       fixD4:'Acorta el asiento al D/4 o usa un rafter más alto.',
       fixFl:'Sube de board o baja el seat: la muesca del extremo pasa de ¼ del depth.',
       adviceB:(a)=>a.kind==='shorten-or-upsize'?'Acorta el asiento a '+adviceInches(a.seat)+', con 1 1/2" de apoyo como mínimo (R802.6), o sube a '+a.board.label+'.':a.kind==='shorten'?'Acorta el asiento a '+adviceInches(a.seat)+', con 1 1/2" de apoyo como mínimo (R802.6).':a.kind==='upsize'?'Sube a '+a.board.label+(a.fullPass?'.':', con el asiento a '+adviceInches(a.seat)+'.'):'Con este pitch, el D/4 no deja un asiento de 1 1/2" en ningún tamaño: el apoyo lo resuelve el que diseña.',
@@ -607,10 +607,10 @@
 
     $('fSlope').textContent = 'atan(' + S.rise + ' ÷ 12) = ' + fix(c.thetaDeg, 1) + '°';
     $('fFactor').textContent = '√(' + S.rise + '² + 12²) ÷ 12 = ' + fix(c.factor, 4);
-    $('fLine').textContent = fix(S.run, 3).replace(/\.?0+$/, '') + '″ × ' + fix(c.factor, 4) + ' = ' + fix(c.lineLen, 3) + '″ = ' + ftIn(c.lineLen);
+    $('fLine').textContent = fix(S.run, 3).replace(/\.?0+$/, '') + '" × ' + fix(c.factor, 4) + ' = ' + fix(c.lineLen, 3) + '" = ' + ftIn(c.lineLen);
     $('fRidge').textContent = frac16(S.ridge) + ' ÷ 2 × ' + fix(c.factor, 4) + ' = ' + frac16(c.ridgeDeduct);
     $('fTail').textContent = frac16(S.overhang) + ' × ' + fix(c.factor, 4) + ' = ' + frac16(c.overRafter);
-    $('fCut').textContent = '(' + fix(S.run, 3).replace(/\.?0+$/, '') + '″ − ' + frac16(S.ridge / 2) + ' + ' + frac16(S.overhang) + ') × ' + fix(c.factor, 4) + ' = ' + fix(cut, 3) + '″ = ' + ftIn(cut);
+    $('fCut').textContent = '(' + fix(S.run, 3).replace(/\.?0+$/, '') + '" − ' + frac16(S.ridge / 2) + ' + ' + frac16(S.overhang) + ') × ' + fix(c.factor, 4) + ' = ' + fix(cut, 3) + '" = ' + ftIn(cut);
     $('fHap').textContent = frac16(S.depth) + ' ÷ cos ' + fix(c.thetaDeg, 1) + '° − ' + frac16(S.seat) + ' × tan ' + fix(c.thetaDeg, 1) + '° = ' + frac16(c.hap);
     $('fRem').textContent = frac16(S.depth) + ' − ' + frac16(S.seat) + ' × sin ' + fix(c.thetaDeg, 1) + '° = ' + frac16(c.remaining);
 
