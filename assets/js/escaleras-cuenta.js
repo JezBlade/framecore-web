@@ -1,6 +1,6 @@
 /* FrameCore · la cuenta de la calculadora de escaleras.
  *
- * Es la misma cuenta de la app FrameCore: los risers, la huella, el run, la zanca y la garganta,
+ * Es la misma cuenta de la app FrameCore: los risers, el tread, el run, el stringer y la garganta,
  * y las medidas como las escribe la app (al dieciseisavo; el dieciseisavo non va con su «+»:
  * 8+" es 8 1/16", y sin pulgadas enteras va 0+"). Se coteja caso por caso contra la app.
  */
@@ -9,7 +9,7 @@
 
   // Los números de la app.
   var MAX_RISER = 7.75;            // maxRiserHeight
-  var MIN_THROAT = 3.5;            // minThroat: el mínimo que aguanta la zanca (oficio)
+  var MIN_THROAT = 3.5;            // minThroat: el mínimo que aguanta el stringer (oficio)
   var IDEAL_THROAT = 5.0;          // idealThroat
   var MIN_HEADROOM = 80.0;         // _ircMinHeadroom
   var MAX_FINISHED_VARIATION = 0.375;
