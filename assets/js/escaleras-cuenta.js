@@ -53,7 +53,7 @@
     if (units >= perFoot) {
       var ft = Math.floor(units / perFoot);
       var inch = (units % perFoot) / denom;
-      var iStr = inchFraction(inch, denom).replace('"', '');
+      var iStr = inchFraction(inch, denom).replace(/"/g, '');
       return iStr === '0' ? neg + ft + "'" : neg + ft + "' " + iStr + '"';
     }
     return inchFraction(totalInches, denom);

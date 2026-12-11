@@ -21,7 +21,7 @@
     const neg = x < 0, u = Math.round(Math.abs(x) * 16);
     if (u >= 192) {
       const ft = Math.floor(u / 192), i = (u % 192) / 16;
-      const is = inch(i).replace('"', '');
+      const is = inch(i).replace(/"/g, '');
       return (neg ? '-' : '') + ft + "'" + (is === '0' ? '' : ' ' + is + '"');
     }
     return inch(neg ? -Math.abs(x) : Math.abs(x));
