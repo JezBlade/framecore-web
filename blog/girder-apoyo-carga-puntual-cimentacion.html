@@ -26,7 +26,7 @@
     {"@context":"https://schema.org","@type":"Article","headline":"El apoyo del girder: la carga que baja hasta el footing","inLanguage":"es","author":{"@type":"Organization","@id":"https://loomframing.com/#organization","name":"FrameCore","url":"https://loomframing.com/","logo":"https://loomframing.com/assets/app-icon-512.png","description":"Hecha por un framero en Idaho"},"publisher":{"@type":"Organization","@id":"https://loomframing.com/#organization","name":"FrameCore","url":"https://loomframing.com/","logo":"https://loomframing.com/assets/app-icon-512.png","alternateName":"Loom Framing"},"description":"La hoja del girder trae su reacción en libras. Ese número lo carga lo de abajo: el apoyo, el piso y el footing. Cómo se lee y cómo se arma la columna.","datePublished":"2026-11-06","dateModified":"2026-11-06","mainEntityOfPage":"https://loomframing.com/blog/girder-apoyo-carga-puntual-cimentacion.html"}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿De dónde sale la carga que baja el girder?","acceptedAnswer":{"@type":"Answer","text":"De su hoja de ingeniería. El IRC (R802.10.1) pide que la hoja del truss traiga la fuerza de reacción en cada apoyo y el ancho de apoyo que necesita."}},{"@type":"Question","name":"¿Cuántos studs van abajo del girder?","acceptedAnswer":{"@type":"Answer","text":"Los que marque el plano pa' esa reacción. El que diseña el truss calcula la reacción, y el que diseña el edificio decide qué la carga. Si el plano no lo trae, se pregunta antes de armar la pared."}},{"@type":"Question","name":"¿Cómo cruza la carga el piso de en medio?","acceptedAnswer":{"@type":"Answer","text":"Por blocks justo debajo de la columna de arriba, del mismo tamaño de los joists del piso (squash blocks o blocking sólido), y otra columna en la pared de abajo, en la misma línea."}},{"@type":"Question","name":"¿Qué va en la cimentación, abajo del girder?","acceptedAnswer":{"@type":"Answer","text":"La que marque el plano pa' esa carga: un footing engrosado o un pad justo en ese punto. El IRC (R403.1) pide que el footing aguante todas las cargas y las pase al suelo."}},{"@type":"Question","name":"¿Cuánto apoyo pide?","acceptedAnswer":{"@type":"Answer","text":"El truss, el ancho que diga su hoja. Una viga o girder del piso, por lo menos 1½\" sobre madera o metal y 3\" sobre concreto (IRC R502.6)."}}]}
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿De dónde sale la carga que baja el girder?","acceptedAnswer":{"@type":"Answer","text":"De su hoja de ingeniería. El IRC (R802.10.1) pide que la hoja del truss traiga la fuerza de reacción en cada apoyo y el ancho de apoyo que necesita."}},{"@type":"Question","name":"¿Cuántos studs van abajo del girder?","acceptedAnswer":{"@type":"Answer","text":"Los que marque el plano pa' esa reacción. El que diseña el truss calcula la reacción, y el que diseña el edificio decide qué la carga. Si el plano no lo trae, se pregunta antes de armar la pared."}},{"@type":"Question","name":"¿Cómo cruza la carga el piso de en medio?","acceptedAnswer":{"@type":"Answer","text":"Por blocks justo debajo de la columna de arriba, del mismo tamaño de los joists del piso (squash blocks o blocking sólido), y otra columna en la pared de abajo, en la misma línea."}},{"@type":"Question","name":"¿Qué va en la cimentación, abajo del girder?","acceptedAnswer":{"@type":"Answer","text":"La que marque el plano pa' esa carga: un footing engrosado, un pad justo en ese punto o el mismo footing de la pared, si así viene diseñado. El IRC (R403.1) pide que el footing aguante todas las cargas y las pase al suelo."}},{"@type":"Question","name":"¿Cuánto apoyo pide?","acceptedAnswer":{"@type":"Answer","text":"El truss, el ancho que diga su hoja. Una viga o girder del piso, por lo menos 1½\" sobre madera o metal y 3\" sobre concreto (IRC R502.6)."}}]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FrameCore","item":"https://loomframing.com/"},{"@type":"ListItem","position":2,"name":"Blog del Framero","item":"https://loomframing.com/blog/"},{"@type":"ListItem","position":3,"name":"El apoyo del girder: la carga que baja hasta el footing","item":"https://loomframing.com/blog/girder-apoyo-carga-puntual-cimentacion.html"}]}
@@ -255,7 +255,7 @@
 </div></div>
 
 <article class="article">
-    <p class="lead">El girder es el truss que carga a otros trusses. Eso ya lo platicamos en <a href="girder-truss-load-hangers.html">el girder truss y sus hangers</a>: sus plies, su clavada y cada hanger con su modelo exacto. Pero esa carga que el girder junta no se queda arriba. Tiene que bajar, y baja toda por un solo lugar: el punto donde el girder se sienta en la pared.</p>
+    <p class="lead">El girder es el truss que carga a otros trusses. Eso ya lo platicamos en <a href="girder-truss-load-hangers.html">el girder truss y sus hangers</a>: sus plies, su clavada y cada hanger con su modelo exacto. Pero esa carga que el girder junta no se queda arriba. Tiene que bajar, y baja por cada punto donde el girder se sienta: cada apoyo de la hoja trae su reacción, y cada uno necesita su camino hasta el footing.</p>
     <p class="lead">Esta lección es de ese punto. Va de dónde sale el número, qué va abajo del girder y cómo se arma el camino completo hasta la cimentación.</p>
 
     <section class="group">
@@ -277,7 +277,7 @@
             <p class="question">3 · Lo que va abajo del girder: la columna</p>
             <p>Donde el girder se sienta, la pared lleva una columna armada pa' esa reacción: los studs juntos que marque el plano, clavados entre sí, o el poste que pida. Esa columna:</p>
             <ul>
-                <li><strong>va justo abajo del apoyo del girder</strong>, no a un lado, porque la carga baja en línea recta;</li>
+                <li><strong>va justo abajo del apoyo del girder</strong>, no a un lado, porque la carga baja derecha, a menos que el plano marque una viga que la pase a otro lado;</li>
                 <li><strong>da el ancho completo</strong> que pide la hoja, con el girder sentado de lleno y no en una orilla;</li>
                 <li><strong>baja entera</strong>, de los plates de arriba al plate de abajo, sin cortes ni brincos.</li>
             </ul>
@@ -291,7 +291,7 @@
             <ul>
                 <li><strong>Si hay piso abajo,</strong> la carga cruza el piso por blocks puestos justo debajo de la columna de arriba, del mismo tamaño de los joists del piso: squash blocks, o blocking sólido. Esa carga no se le deja al rim: la bajan los blocks que marque el plano. Los explicamos en <a href="squash-block-web-stiffener-blocking-panel-tji.html">los cinco bloques del piso de I-joist</a>, y el rim en <a href="rim-joist-banda-del-piso.html">la banda que amarra el piso</a>.</li>
                 <li><strong>Abajo del piso,</strong> otra columna en la pared de abajo, en la misma línea.</li>
-                <li><strong>Y abajo de todo, la cimentación:</strong> la que marque el plano pa' esa carga, un footing engrosado (thickened footing) o un pad justo en ese punto. El código lo pide en la R403.1: los footings tienen que ser <strong>«of sufficient design to accommodate all loads»</strong> y pasarlas al suelo.</li>
+                <li><strong>Y abajo de todo, la cimentación:</strong> la que marque el plano pa' esa carga, que puede ser un footing engrosado (thickened footing), un pad justo en ese punto o el mismo footing de la pared, si así viene diseñado. El código lo pide en la R403.1: los footings tienen que ser <strong>«of sufficient design to accommodate all loads»</strong> y pasarlas al suelo.</li>
             </ul>
             <p>Es el mismo <a href="load-path-continuo-cadena-techo-fundacion.html">load path continuo</a> de siempre, nomás que aquí la cadena va concentrada en un solo eslabón por nivel.</p>
         </div>
@@ -320,7 +320,7 @@
         <div class="lesson-card">
             <p class="question">7 · El porqué</p>
             <p>La zona que carga el girder casi siempre es la sala o la cocina, el techo de donde la familia pasa el día. Con la columna completa hasta el footing, esa carga baja derecha y la casa se queda en su lugar, nevada tras nevada.</p>
-            <p><strong>Cuando entiendes que la carga del girder baja toda por un punto, el apoyo deja de ser una pared más.</strong> Se vuelve la columna que va del techo al footing, y se arma con el número de la hoja y lo que marca el plano.</p>
+            <p><strong>Cuando entiendes que la carga del girder baja por cada punto donde se apoya, el apoyo deja de ser una pared más.</strong> Se vuelve la columna que va del techo al footing, y se arma con el número de la hoja y lo que marca el plano.</p>
         </div>
     </section>
 
@@ -341,7 +341,7 @@
         </div>
         <div class="lesson-card faq-item">
             <h3>¿Qué va en la cimentación, abajo del girder?</h3>
-            <p>La que marque el plano pa' esa carga: un footing engrosado o un pad justo en ese punto. El IRC (R403.1) pide que el footing aguante todas las cargas y las pase al suelo.</p>
+            <p>La que marque el plano pa' esa carga: un footing engrosado, un pad justo en ese punto o el mismo footing de la pared, si así viene diseñado. El IRC (R403.1) pide que el footing aguante todas las cargas y las pase al suelo.</p>
         </div>
         <div class="lesson-card faq-item">
             <h3>¿Cuánto apoyo pide?</h3>
