@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
       # trufflehog fijo: la accion al commit de v3.99.2 y la imagen de Docker por digest.
       # Antes iba @main, una rama que se mueve.
-      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71  # v3.100.1
+      - uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821  # v3.100.2
         with:
           path: ./
           version: '3.99.2@sha256:47a84bc18a0d04a165498bbbd3bacfd84176661cbc91f8e0f85467f6a771e99a'
