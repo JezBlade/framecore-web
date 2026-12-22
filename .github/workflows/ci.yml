@@ -59,3 +59,15 @@ jobs:
             fi
           done
           [ "$FOUND" = true ] && exit 1 || echo "No hardcoded secrets detected"
+
+      - name: Short links intact (fb.html, tt.html)
+        run: |
+          # The short links used in the social bios: each one redirects to the landing with its UTM.
+          # If one is deleted or loses its target, the posts that use it stop being measured.
+          for par in 'fb:facebook' 'tt:tiktok'; do
+            f="${par%%:*}.html"; src="${par##*:}"
+            test -f "$f" || { echo "::error::$f missing — the short link would 404"; exit 1; }
+            grep -q "http-equiv=\"refresh\".*utm_source=${src}&" "$f" \
+              || { echo "::error::$f lost its redirect to /?utm_source=${src}"; exit 1; }
+            echo "$f ok: redirects with utm_source=${src}"
+          done
