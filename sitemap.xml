@@ -182,13 +182,13 @@
   </url>
   <url>
     <loc>https://loomframing.com/blog/el-perno-asesino-mudsill-anchor-bolt-edge-distance.html</loc>
-    <lastmod>2026-12-11T07:12:09Z</lastmod>
+    <lastmod>2026-12-24T00:21:32Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://loomframing.com/videos/</loc>
-    <lastmod>2026-12-01T04:32:24Z</lastmod>
+    <lastmod>2026-12-24T00:21:32Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -330,6 +330,34 @@
       <video:player_loc>https://www.youtube.com/embed/oF1aGUnLmqs</video:player_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-11-24T14:41:37-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://loomframing.com/videos/el-truss-se-lee-no-se-corta.html</loc>
+    <lastmod>2026-12-24T00:21:32Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/lgS9dfY5aN4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Cómo aprender framing: el truss se lee, no se corta</video:title>
+      <video:description>Cómo aprender framing: la marca del truss en el layout, en su etiqueta y en su hoja es la misma, y la hoja es la que manda.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/lgS9dfY5aN4</video:player_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-19T12:00:07-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://loomframing.com/videos/el-primer-escalon-sale-alto.html</loc>
+    <lastmod>2026-12-24T00:21:32Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7ezsfTx3Nuc/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Cómo hacer una escalera: el primer escalón sale alto</video:title>
+      <video:description>Pones el tread, y el de abajo crece lo que mide de grueso; por eso al stringer, abajo, se le corta ese grueso: el drop.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7ezsfTx3Nuc</video:player_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-12-22T16:30:03-08:00</video:publication_date>
     </video:video>
   </url>
   <url>
