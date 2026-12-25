@@ -58,6 +58,13 @@
   .chips button { min-width: 3.4rem; padding: 8px 11px; border: 1.5px solid var(--line); background: var(--bone); border-radius: 10px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; cursor: pointer; }
   .chips button.on { background: var(--cafe-800); border-color: var(--cafe-800); color: var(--cream); }
   .chips button small { display: block; font-family: var(--font-body); font-size: 10.5px; font-weight: 500; opacity: .8; }
+  [hidden] { display: none !important; }
+  .chips.dos button { flex: 1 1 8.4rem; min-height: 48px; text-align: left; white-space: nowrap; }
+  .chips.dos button small { font-size: 12px; opacity: .85; }
+  .riser-solo { margin-top: 6px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; }
+  .riser-solo small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 500; }
+  .porque p { font-size: .84rem; color: var(--cafe-500); margin-top: 6px; }
+  .porque b { color: var(--cafe-800); }
   .err { color: var(--bad); font-size: .8rem; margin-top: 4px; }
   .err:empty { display: none; }
 
@@ -234,6 +241,24 @@
       <div class="err" id="riseErr"></div>
     </div>
 
+    <div class="field" id="riserBox" hidden>
+      <span class="lbl" id="riserLbl">Confirma tu riser</span>
+      <div class="chips dos" id="dosRisers" role="group" aria-labelledby="riserLbl">
+        <button type="button" data-e="ideal"><small>La ideal</small><span></span></button>
+        <button type="button" data-e="espacio"><small>Ahorra espacio</small><span></span></button>
+      </div>
+      <div class="riser-solo" id="riserSolo" hidden></div>
+      <div class="porque">
+        <div id="porqueDos">
+          <p><b>La ideal:</b> la que el dueño de la casa escoge por comodidad.</p>
+          <p><b>Ahorra espacio:</b> menos risers, sin pasar los 7&nbsp;3/4" del código. La usan muchos builders.</p>
+          <p>Las dos son válidas. Si puedes, pregúntale al builder y al dueño.</p>
+        </div>
+        <p id="sinIdeal" hidden>Con este rise no cabe un riser de 7" a 7&nbsp;1/2".</p>
+        <p>¿Quieres otro? Tecléalo en Target riser, en «Opciones avanzadas».</p>
+      </div>
+    </div>
+
     <div class="field">
       <span class="lbl">Tread</span>
       <div class="chips" id="treadChips">
@@ -261,7 +286,7 @@
       <div class="field">
         <label for="target">Target riser</label>
         <div class="inrow"><input id="target" inputmode="text" autocomplete="off" placeholder="auto"></div>
-        <div class="hint">vacío = auto (≈ 7"), máx <b>7 3/4"</b></div>
+        <div class="hint">vacío = el que va marcado arriba · máx <b>7 3/4"</b></div>
         <div class="err" id="targetErr"></div>
       </div>
       <div class="field">
@@ -272,8 +297,8 @@
       </div>
       <div class="field">
         <label for="header">Header height</label>
-        <div class="inrow"><input id="header" inputmode="text" autocomplete="off" placeholder='11 1/4"'></div>
-        <div class="hint">vacío = <b>11 1/4"</b> (subfloor + joist + LVL)</div>
+        <div class="inrow"><input id="header" inputmode="text" autocomplete="off" placeholder='15 3/8"'></div>
+        <div class="hint">el piso completo; vacío, <b>15 3/8"</b> (joist de 14", OSB y sheetrock)</div>
       </div>
       <div class="field">
         <span class="lbl">Ajustes del stringer</span>
@@ -283,7 +308,7 @@
     </details>
   </section>
 
-  <section class="resultado" aria-live="polite" aria-label="Resultado">
+  <section class="resultado" id="resultado" aria-live="polite" aria-label="Resultado">
     <div class="hero">
       <div class="k">Risers</div>
       <div class="big" id="hRisers">—</div>
@@ -295,7 +320,7 @@
     </div>
 
     <div class="grid">
-      <div class="m"><div class="k">Run total</div><div class="v" id="mRun">—</div><div class="s">a nosing</div></div>
+      <div class="m"><div class="k">Run total</div><div class="v" id="mRun">—</div><div class="s" id="mRunS">a nosing</div></div>
       <div class="m gold"><div class="k">Stringer cortado</div><div class="v" id="mStr">—</div><div class="s">lo que se pide y se corta</div></div>
       <div class="m"><div class="k">1er riser</div><div class="v" id="mFirst">—</div><div class="s" id="mFirstS"></div></div>
       <div class="m"><div class="k">Último tread</div><div class="v" id="mLast">—</div><div class="s" id="mLastS">del stringer</div></div>
@@ -347,6 +372,7 @@
     <h2>Cómo se usa</h2>
     <ul>
       <li><strong>El rise total</strong> va de piso a piso, medido a subfloor. Se puede meter en pies y pulgadas (<span class="mono">10' 4</span>) o nomás en pulgadas (<span class="mono">124</span>).</li>
+      <li><strong>El riser</strong> sale ya marcado. Si con tu rise caben dos escaleras buenas, tú escoges: la ideal o la que ahorra espacio.</li>
       <li><strong>El tread</strong> es opcional, pero sin él no salen el run, el stringer cortado ni la garganta.</li>
       <li><strong>La tabla:</strong> el rim de 11⅞ es el de hoy pa' stringers. Con 2x12 o 2x14 se ve cuánta garganta se gana o se pierde.</li>
       <li>Las medidas salen al dieciseisavo, como en la app.</li>
@@ -365,7 +391,7 @@
   <p>Hecha por un framero de Idaho, pa' frameros de todos lados.</p>
 </footer>
 
-<script src="/assets/js/escaleras-cuenta.js"></script>
+<script src="/assets/js/escaleras-cuenta.js?v=2"></script>
 <script src="/assets/js/diagramas_439.js"></script>
 <script>
 (function () {
@@ -393,6 +419,8 @@
   }
 
   var boardDepth = 11.875, boardLabel = 'Rim 11⅞';
+  // La que escogió el framero de las dos buenas. Mientras no toque ninguna, va la recomendada.
+  var escogida = null;
   // El uso de la calculadora, con el mismo molde que rafter_calc_used: una vez por
   // visita y nomás cuando el framero teclea o escoge algo y la cuenta sale. Al cargar
   // la página y al cambiar el tamaño de la ventana corre run() solo, sin contarlo.
@@ -410,6 +438,7 @@
     });
   }
   chips('treadChips', function (b) { $('tread').value = b.dataset.v; });
+  chips('dosRisers', function (b) { escogida = b.dataset.e; });
   chips('board', function (b) { boardDepth = parseFloat(b.dataset.d); boardLabel = b.dataset.l; });
   ['rise', 'tread', 'target', 'opening', 'header', 'grueso'].forEach(function (id) { $(id).addEventListener('input', porElFramero); });
   $('ajustes').addEventListener('change', porElFramero);
@@ -418,6 +447,28 @@
   });
 
   function setErr(id, msg) { $(id).textContent = msg || ''; }
+
+  /* Las dos escaleras buenas de ese rise. Regresa cuántos risers lleva la marcada y cuántos la otra.
+   * Con un Target riser tecleado no sale: ése manda. */
+  function elRiser(rise, conTarget) {
+    var box = $('riserBox');
+    if (conTarget || rise == null || isNaN(rise) || rise <= 0) { box.hidden = true; return { n: null, otra: null }; }
+    var dos = E.lasDosEscaleras(rise), hayDos = dos.ideal != null && dos.ideal !== dos.ahorra;
+    var n = !hayDos ? dos.ahorra : escogida === 'ideal' ? dos.ideal : escogida === 'espacio' ? dos.ahorra : E.laRecomendada(rise, dos);
+    var dice = function (k) { return k + ' de ' + F(rise / k); };
+    box.hidden = false;
+    $('dosRisers').hidden = $('porqueDos').hidden = !hayDos;
+    $('riserSolo').hidden = hayDos;
+    $('riserSolo').innerHTML = hayDos ? '' : (dos.ideal != null ? '<small>La ideal</small>' : '') + dice(dos.ahorra);
+    $('sinIdeal').hidden = dos.ideal != null;
+    [].forEach.call($('dosRisers').querySelectorAll('button'), function (b) {
+      var k = b.dataset.e === 'ideal' ? dos.ideal : dos.ahorra;
+      b.lastElementChild.textContent = hayDos ? dice(k) : '';
+      b.classList.toggle('on', k === n);
+      b.setAttribute('aria-pressed', k === n ? 'true' : 'false');
+    });
+    return { n: n, otra: hayDos ? (n === dos.ideal ? dos.ahorra : dos.ideal) : null };
+  }
 
   function run() {
     var rise = medida($('rise').value), tread = medida($('tread').value);
@@ -431,17 +482,20 @@
     var adv = [];
     if (target) adv.push('target ' + F(target)); if (opening) adv.push('opening ' + FT(opening)); if (header) adv.push('header ' + F(header));
     $('advResumen').textContent = adv.join(' · ');
-    if (rise == null || isNaN(rise) || rise <= 0) return false;
+    var conTarget = !!(target && target > 0), cual = elRiser(rise, conTarget);
+    // Sin rise no se queda pintado el resultado de antes.
+    $('resultado').hidden = rise == null || isNaN(rise) || rise <= 0;
+    if ($('resultado').hidden) return false;
     if (tread != null && (isNaN(tread) || tread <= 0)) tread = null;
 
     var res = E.calcStairs({
-      totalRise: rise, targetRiser: (target && target > 0) ? target : null, treadDepth: tread,
+      totalRise: rise, risers: cual.n, targetRiser: conTarget ? target : null, treadDepth: tread,
       openingLength: (opening && opening > 0) ? opening : null, headerHeight: (header && header > 0) ? header : null,
       treadThickness: ajustes ? grueso : 0, boardDepth: boardDepth
     });
 
     $('hRisers').innerHTML = res.numRisers + '<span class="x">×</span>' + F(res.riserHeight);
-    $('hRiserSub').textContent = res.numRisers + ' risers de ' + F(res.riserHeight);
+    $('hRiserSub').textContent = res.numRisers + (res.numRisers === 1 ? ' riser de ' : ' risers de ') + F(res.riserHeight);
     $('hBadge').className = 'badge ' + (res.codeOk ? 'ok' : 'bad');
     $('hBadge').textContent = res.codeOk ? '✓ IRC · máx 7 3/4"' : '✗ pasa de 7 3/4"';
     $('hRise').textContent = F(res.totalRise);
@@ -452,7 +506,9 @@
     $('mFirstS').textContent = ajustes ? 'menos el grueso del tread' : 'sin ajuste';
 
     var gBox = $('gBox');
-    if (tread) {
+    $('mRunS').textContent = tread && cual.otra != null
+      ? 'contra la otra, ' + F(Math.abs(res.numRisers - cual.otra) * tread) + (res.numRisers > cual.otra ? ' más' : ' menos') : 'a nosing';
+    if (tread && res.treadsCut > 0) {
       // El adaptador, como el de la app (escaleras.dart): la escalera terminada y su tabla.
       var R = { rise: res.finishedTotalRise, n: res.numRisers, r: res.riserHeight, t: tread, treadsCut: res.treadsCut,
         run: res.totalRun, stringer: res.stringerLength, D: boardDepth, board: boardLabel,
@@ -464,7 +520,7 @@
       $('mLastS').textContent = ajustes ? 'menos el material del riser' : 'sin ajuste';
       $('mRun').textContent = FT(res.totalRun);
       $('mStr').textContent = FT(res._cortado);
-      var band = res.throatBand, th = res.throat;
+      var band = res.throatBand, th = E.gargantaAPintar(res.throat);
       gBox.className = 'garganta ' + band;
       $('gT').textContent = band === 'ideal' ? 'Garganta — como debe ir' : band === 'aguas' ? 'Garganta — aguas' : 'Garganta — stringer comprometido';
       $('gV').textContent = F(th);
@@ -481,22 +537,32 @@
       $('ajNota').style.display = ajustes ? '' : 'none';
       $('ajTxt').textContent = 'Los stringers se cortan todos iguales y después se ajustan. OJO con dos cortes: 1) al PRIMER riser bájale el grosor del tread que vayas a usar (mide TU tread; aquí corre a ' + (Math.abs(grueso - 1.125) < 1e-9 ? '1⅛"' : F(grueso)) + '). 2) al ÚLTIMO tread del stringer recórtale el grosor del material de tus risers (con riser de ¾", ese corte del stringer queda en 9¼"; el tread sigue siendo de 10"). Depende del estilo de escalón de tu proyecto: hay variantes y modelos. Tenlo presente, no es regla.';
     } else {
-      $('mRun').textContent = '—'; $('mStr').textContent = '—'; $('mLast').textContent = '—';
-      gBox.style.display = 'none'; $('ajNota').style.display = 'none'; $('stage').innerHTML = '<p style="padding:1rem;font-size:.9rem;color:var(--cafe-500)">Métele el tread pa' + "'" + ' ver el stringer y su garganta.</p>';
+      $('mRun').textContent = tread ? FT(res.totalRun) : '—'; $('mStr').textContent = '—'; $('mLast').textContent = '—';
+      gBox.style.display = 'none'; $('ajNota').style.display = 'none'; $('stage').innerHTML = '<p style="padding:1rem;font-size:.9rem;color:var(--cafe-500)">' + (tread ? 'Es de un solo riser: no lleva stringers.' : "Métele el tread pa' ver el stringer y su garganta.") + '</p>';
     }
 
     var hd = $('hdBox');
-    if (res.headroom != null) {
+    var piso = F(res.pisoDeArriba);
+    // Si de piso a piso no caben los 6' 8", ningún hueco los da: la tarjeta sale nomás con un opening tecleado.
+    hd.hidden = res.minOpening != null && res.headroom == null && !res.cabeDePisoAPiso;
+    if (res.headroom != null && !res.cabeDePisoAPiso) {
+      hd.className = 'comp bad';
+      $('hdT').textContent = '✗ Headroom · IRC R311.7.2';
+      $('hdV').textContent = E.headroomEscrito(res.headroom);
+      $('hdD').innerHTML = 'De piso a piso no caben los <b>6\' 8"</b>: con <b>' + piso + '</b> de piso quedan <b>' + E.headroomEscrito(res.finishedTotalRise - res.pisoDeArriba) + '</b>.';
+    } else if (res.headroom != null) {
       hd.className = 'comp ' + (res.headroomOk ? 'ok' : 'bad');
       $('hdT').textContent = res.headroomOk ? '✓ Headroom · IRC R311.7.2' : '✗ Headroom · IRC R311.7.2';
-      $('hdV').textContent = FT(res.headroom);
-      $('hdD').innerHTML = 'El mínimo es <b>6\' 8"</b> (80"). Pa' + "'" + ' 80" ocupas <b>' + FT(res.minOpening) + '</b> de opening.';
+      $('hdV').textContent = E.headroomEscrito(res.headroom);
+      $('hdD').innerHTML = res.headroomOk
+        ? 'Opening mínimo: <b>' + FT(E.alDieciseisavoDeArriba(res.minOpening)) + '</b>, con <b>' + piso + '</b> de piso.'
+        : 'Al opening le faltan <b>' + FT(E.alDieciseisavoDeArriba(res.minOpening - opening)) + '</b> de largo. El mínimo es <b>' + FT(E.alDieciseisavoDeArriba(res.minOpening)) + '</b>, con <b>' + piso + '</b> de piso.';
     } else if (res.minOpening != null) {
       hd.className = 'comp idle';
       $('hdT').textContent = 'Headroom';
       $('hdV').textContent = '';
-      $('hdD').innerHTML = 'Pa' + "'" + ' los 80" del IRC ocupas <b>' + FT(res.minOpening) + '</b> de opening. Mete el tuyo en «Opciones avanzadas» y te dice si pasa.';
-    } else { hd.className = 'comp idle'; $('hdT').textContent = 'Headroom'; $('hdV').textContent = ''; $('hdD').textContent = 'Con el tread sale el opening que ocupas pa' + "'" + ' los 80".'; }
+      $('hdD').innerHTML = 'Pa' + "'" + ' los <b>6\' 8"</b> del IRC ocupas <b>' + FT(E.alDieciseisavoDeArriba(res.minOpening)) + '</b> de opening, con <b>' + piso + '</b> de piso. Mete el tuyo en «Opciones avanzadas» y te dice si pasa.';
+    } else { hd.className = 'comp idle'; $('hdT').textContent = 'Headroom'; $('hdV').textContent = ''; $('hdD').textContent = 'Con el tread sale el opening que ocupas pa' + "'" + ' los 6\' 8".'; }
 
     var L = Object.keys(res.landingHeights).map(Number).sort(function (a, b) { return a - b; });
     $('landings').innerHTML = L.map(function (n) { return '<li><span>Después del riser ' + n + '</span><b>' + F(res.landingHeights[n]) + '</b></li>'; }).join('');
