@@ -136,9 +136,10 @@
   .comp { border-radius: 12px; padding: .85rem .95rem; margin-top: 1rem; border: 1.5px solid; }
   .comp.ok { background: var(--ok-soft); border-color: var(--ok); }
   .comp.bad { background: var(--bad-soft); border-color: var(--bad); }
+  .comp.warn { background: var(--warn-soft); border-color: var(--warn); }
   .comp.idle { background: white; border-color: var(--line); border-style: dashed; }
   .comp .t { font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
-  .comp.ok .t { color: var(--ok); } .comp.bad .t { color: var(--bad); } .comp.idle .t { color: var(--cafe-500); }
+  .comp.ok .t { color: var(--ok); } .comp.bad .t { color: var(--bad); } .comp.warn .t { color: var(--warn); } .comp.idle .t { color: var(--cafe-500); }
   .comp .v { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
   .comp .d { font-size: .88rem; margin-top: 4px; color: var(--cafe-700); }
   .comp .d b { font-family: var(--font-mono); white-space: nowrap; }
@@ -299,6 +300,7 @@
         <label for="header">Header height</label>
         <div class="inrow"><input id="header" inputmode="text" autocomplete="off" placeholder='15 3/8"'></div>
         <div class="hint">el piso completo; vacío, <b>15 3/8"</b> (joist de 14", OSB y sheetrock)</div>
+        <div class="err" id="headerErr"></div>
       </div>
       <div class="field">
         <span class="lbl">Ajustes del stringer</span>
@@ -324,6 +326,11 @@
       <div class="m gold"><div class="k">Stringer cortado</div><div class="v" id="mStr">—</div><div class="s">lo que se pide y se corta</div></div>
       <div class="m"><div class="k">1er riser</div><div class="v" id="mFirst">—</div><div class="s" id="mFirstS"></div></div>
       <div class="m"><div class="k">Último tread</div><div class="v" id="mLast">—</div><div class="s" id="mLastS">del stringer</div></div>
+    </div>
+
+    <div class="comp warn" id="tramo" hidden>
+      <div class="t">Tramo largo</div>
+      <div class="d">El código topa cada tramo en <b>151"</b> entre pisos o landings. <span id="tramoRun">El Run y el Stringer son de un tramo corrido: con el landing cambian.</span></div>
     </div>
 
     <div class="garganta ideal" id="gBox">
@@ -400,22 +407,31 @@
   var F = function (x) { return E.inchFraction(x); };
   var FT = function (x) { return E.fmtFt(x); };
 
-  /* Lee «10' 4», «124», «10 1/4», «10-1/4», «1-1/8"». Vacío = null; basura = NaN. */
+  /* Lee «10' 4», «124», «10 1/4», «10-1/4», «1-1/8"», «11/16» y el «7 1/4+» que escribe la página
+   * (el «+» es un dieciseisavo más). Vacío = null; basura = NaN. */
+  var NUMERO = /^(?:\d+\.?\d*|\.\d+)$/;
   function medida(txt) {
-    var s = String(txt || '').trim().replace(/["”″]/g, '').replace(/[’′]/g, "'");
+    var s = String(txt || '').trim().replace(/["”″]/g, '').replace(/[’′]/g, "'").trim();
     if (!s) return null;
-    var ft = 0, inch = s;
-    var i = s.indexOf("'");
-    if (i >= 0) { ft = parseFloat(s.slice(0, i)); inch = s.slice(i + 1).trim(); if (isNaN(ft)) return NaN; }
-    inch = inch.replace(/^-/, '').trim();
     var tot = 0;
-    if (inch) {
-      var m = inch.match(/^(\d+(?:\.\d+)?)?(?:[\s-]+)?(?:(\d+)\/(\d+))?$/);
-      if (!m || (!m[1] && !m[2])) return NaN;
-      tot = (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? parseInt(m[2], 10) / parseInt(m[3], 10) : 0);
-      if (m[1] && !m[2] && /\s/.test(inch)) return NaN;
+    if (/\+$/.test(s)) { tot = 1 / 16; s = s.slice(0, -1).trim().replace(/-$/, '').trim(); if (!s) return tot; }
+    var i = s.indexOf("'");
+    if (i >= 0) {
+      var ft = s.slice(0, i).trim();
+      if (!NUMERO.test(ft)) return NaN;
+      tot += parseFloat(ft) * 12;
+      s = s.slice(i + 1).trim().replace(/^-(?=\s*\d)/, '').trim();
     }
-    return ft * 12 + tot;
+    if (s) {
+      var m = s.match(/^(?:(\d+(?:\.\d+)?)\s*[\s-]\s*)?(\d+)\s*\/\s*(\d+)$/);
+      if (m) {
+        if (Number(m[3]) === 0) return NaN;
+        tot += (m[1] ? parseFloat(m[1]) : 0) + Number(m[2]) / Number(m[3]);
+      } else if (NUMERO.test(s)) {
+        tot += parseFloat(s);
+      } else return NaN;
+    }
+    return isFinite(tot) ? tot : NaN;
   }
 
   var boardDepth = 11.875, boardLabel = 'Rim 11⅞';
@@ -447,12 +463,16 @@
   });
 
   function setErr(id, msg) { $(id).textContent = msg || ''; }
+  var NO_LE_ENTENDI = 'No le entendí a esa medida.';
+  var RISE_MAXIMO = 999 * 7.75;  // más de 999 risers es un dedazo, y dibujarlos traba el teléfono
+  var TREAD_MINIMO = 10, TRAMO_MAXIMO = 151;
+  function noSirve(x) { return x != null && (isNaN(x) || x <= 0); }
 
   /* Las dos escaleras buenas de ese rise. Regresa cuántos risers lleva la marcada y cuántos la otra.
    * Con un Target riser tecleado no sale: ése manda. */
   function elRiser(rise, conTarget) {
     var box = $('riserBox');
-    if (conTarget || rise == null || isNaN(rise) || rise <= 0) { box.hidden = true; return { n: null, otra: null }; }
+    if (conTarget || rise == null) { box.hidden = true; return { n: null, otra: null }; }
     var dos = E.lasDosEscaleras(rise), hayDos = dos.ideal != null && dos.ideal !== dos.ahorra;
     var n = !hayDos ? dos.ahorra : escogida === 'ideal' ? dos.ideal : escogida === 'espacio' ? dos.ahorra : E.laRecomendada(rise, dos);
     var dice = function (k) { return k + ' de ' + F(rise / k); };
@@ -475,18 +495,21 @@
     var target = medida($('target').value), opening = medida($('opening').value), header = medida($('header').value);
     var ajustes = $('ajustes').checked, g = medida($('grueso').value);
     var grueso = (g == null || isNaN(g) || g < 0.5 || g > 2) ? 1.125 : g;
-    setErr('riseErr', rise == null ? 'Falta el Rise total (piso a piso)' : (isNaN(rise) || rise <= 0) ? 'Ese Rise total no sirve. Tiene que ser mayor que cero.' : '');
-    setErr('treadErr', (tread != null && (isNaN(tread) || tread <= 0)) ? 'Ese Tread no sirve. Tiene que ser mayor que cero.' : (opening != null && tread == null) ? 'Falta el Tread: sin él no se verifica el headroom.' : '');
-    setErr('targetErr', (target != null && (isNaN(target) || target <= 0)) ? 'Ese Target Riser no sirve. Tiene que ser mayor que cero.' : '');
-    setErr('openingErr', (opening != null && (isNaN(opening) || opening <= 0)) ? 'Ese Opening no sirve. Tiene que ser mayor que cero.' : '');
+    setErr('riseErr', rise == null ? 'Falta el Rise total (piso a piso)' : noSirve(rise) ? 'Ese Rise total no sirve. Tiene que ser mayor que cero.' : rise > RISE_MAXIMO ? 'Ese Rise total no sirve.' : '');
+    setErr('treadErr', tread != null && isNaN(tread) ? NO_LE_ENTENDI : noSirve(tread) ? 'Ese Tread no sirve. Tiene que ser mayor que cero.'
+      : opening != null && tread == null ? 'Falta el Tread: sin él no se verifica el headroom.'
+      : tread != null && tread < TREAD_MINIMO ? 'Tread ' + F(Math.floor(tread * 16 + 1e-6) / 16) + ' no llega al mínimo (' + F(TREAD_MINIMO) + ').' : '');
+    setErr('targetErr', noSirve(target) ? 'Ese Target Riser no sirve. Tiene que ser mayor que cero.' : '');
+    setErr('openingErr', opening != null && isNaN(opening) ? NO_LE_ENTENDI : noSirve(opening) ? 'Ese Opening no sirve. Tiene que ser mayor que cero.' : '');
+    setErr('headerErr', header != null && isNaN(header) ? NO_LE_ENTENDI : '');
     var adv = [];
     if (target) adv.push('target ' + F(target)); if (opening) adv.push('opening ' + FT(opening)); if (header) adv.push('header ' + F(header));
     $('advResumen').textContent = adv.join(' · ');
+    if (noSirve(rise) || rise > RISE_MAXIMO) rise = null;
     var conTarget = !!(target && target > 0), cual = elRiser(rise, conTarget);
-    // Sin rise no se queda pintado el resultado de antes.
-    $('resultado').hidden = rise == null || isNaN(rise) || rise <= 0;
+    // Sin rise, o con una medida que no se lee, no se queda pintado el resultado de antes.
+    $('resultado').hidden = rise == null || noSirve(tread) || noSirve(target) || noSirve(opening) || (header != null && isNaN(header));
     if ($('resultado').hidden) return false;
-    if (tread != null && (isNaN(tread) || tread <= 0)) tread = null;
 
     var res = E.calcStairs({
       totalRise: rise, risers: cual.n, targetRiser: conTarget ? target : null, treadDepth: tread,
@@ -498,6 +521,8 @@
     $('hRiserSub').textContent = res.numRisers + (res.numRisers === 1 ? ' riser de ' : ' risers de ') + F(res.riserHeight);
     $('hBadge').className = 'badge ' + (res.codeOk ? 'ok' : 'bad');
     $('hBadge').textContent = res.codeOk ? '✓ IRC · máx 7 3/4"' : '✗ pasa de 7 3/4"';
+    // El verde no sale junto a algo que no pasa.
+    $('hBadge').hidden = res.codeOk && (res.headroomOk === false || (tread != null && tread < TREAD_MINIMO));
     $('hRise').textContent = F(res.totalRise);
     $('hTreads').textContent = res.treadsCut;
     $('hTreadsSub').textContent = tread ? 'de ' + F(tread) : 'sin tread';
@@ -540,6 +565,9 @@
       $('mRun').textContent = tread ? FT(res.totalRun) : '—'; $('mStr').textContent = '—'; $('mLast').textContent = '—';
       gBox.style.display = 'none'; $('ajNota').style.display = 'none'; $('stage').innerHTML = '<p style="padding:1rem;font-size:.9rem;color:var(--cafe-500)">' + (tread ? 'Es de un solo riser: no lleva stringers.' : "Métele el tread pa' ver el stringer y su garganta.") + '</p>';
     }
+
+    $('tramo').hidden = res.finishedTotalRise <= TRAMO_MAXIMO + 1e-9;
+    $('tramoRun').hidden = !tread;
 
     var hd = $('hdBox');
     var piso = F(res.pisoDeArriba);
