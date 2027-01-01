@@ -26,6 +26,7 @@
     }
     return inch(neg ? -Math.abs(x) : Math.abs(x));
   }
+  function muescaDeLaGarganta(m, laDeSiempre) { return m < 2 ? null : Math.min(m - 1, Math.max(2, laDeSiempre)); }
   const deg = (r) => r * 180 / Math.PI;
   const f1 = (v) => v.toFixed(1);
 
@@ -179,8 +180,8 @@
       teeth.push({ k, xa, xb, y: yk, rise: k === 1 ? r - d : r, run: xb - xa, inner: [xb, yk] });
       if (k < m) prof.push([xb, (k + 1) * r - d]);
     }
-    prof.push([xTop, bot(xTop)]);
-    prof.push([x0, 0]);
+    if (bot(xTop) <= 0) prof.push([xTop, 0]);
+    else { prof.push([xTop, bot(xTop)]); prof.push([x0, 0]); }
     const treads = [], risers = [];
     for (let k = 1; k <= m; k++) {
       const back = k * t - rt;
@@ -298,8 +299,8 @@
     const X = (x) => padL + (x - xL) * s, Y = (y) => padT + (G.finishTop + 4 - y) * s;
     const p = (a) => [X(a[0]), Y(a[1])];
 
-    const kT = Math.max(2, G.m - 3);
-    const vT = [kT * G.t, kT * G.r - G.d];
+    const kT = muescaDeLaGarganta(G.m, G.m - 3);
+    const vT = [(kT || 0) * G.t, (kT || 0) * G.r - G.d];
     const nl = Math.hypot(G.slope, 1);
     const footT = [vT[0] + G.slope / nl * R.throat, vT[1] - 1 / nl * R.throat];
     const fp = p(footT);
@@ -322,7 +323,7 @@
     const floorY = Y(0);
 
     const thBeside = boxOf([fp[0] + 8, fp[1] + 11], thW, thH, 0, 'start');
-    let thAtFoot = fp[0] + 8 + thW <= W - 4 && thBeside.every((q) => q[1] < floorY - 2) && clear(thBeside, [hdrBox]) && clear(thBeside, [slBox]);
+    let thAtFoot = kT == null || (fp[0] + 8 + thW <= W - 4 && thBeside.every((q) => q[1] < floorY - 2) && clear(thBeside, [hdrBox]) && clear(thBeside, [slBox]));
 
     const runBox0 = boxOf([(X(runA) + X(runB)) / 2, floorY + 14], runW, 15.5, 0, 'middle');
     let slAlong = slW + 16 <= Lpx && (!thAtFoot || clear(slBox, [thBeside])) && clear(slBox, [runBox0]) && inSheet(slBox, W, 1e9, 1) && slBox.every((q) => q[1] >= 28) && A2[1] >= 24 && B2[1] >= 24;
@@ -378,7 +379,7 @@
     });
 
     const thCol = R.band === 'ideal' ? P.ok : P.warn;
-    b += dimLine(p(vT), fp, '', P, { color: thCol });
+    if (kT != null) b += dimLine(p(vT), fp, '', P, { color: thCol });
 
     b += dimLine([padL - 16, Y(0)], [padL - 16, Y(G.finishTop)], 'Rise ' + ftin(R.rise), P, { size: 9.5 });
     b += dimLine([X(runA), floorY + 14], [X(runB), floorY + 14], '', P, {});
@@ -393,7 +394,7 @@
     if (slRow != null) b += label([X(xL) + 2, slRow], slTxt, P, { size: 9.5, anchor: 'start', fill: P.rafterLine });
 
     if (thAtFoot) {
-      b += label([fp[0] + 8, fp[1] + 11], thTxt, P, { size: 9.5, fill: thCol, anchor: 'start' });
+      if (kT != null) b += label([fp[0] + 8, fp[1] + 11], thTxt, P, { size: 9.5, fill: thCol, anchor: 'start' });
     } else {
       const lxEnd = Math.min(Math.max(gx + 10, W - 6 - thW), W - 6 - thW);
       if (jog) b += line([jog[0], fp[1] + 2], [jog[1], fp[1] + 2], thCol, 0.9, ' stroke-dasharray="2 2"');
@@ -415,7 +416,7 @@
         (legFits(pr) ? [pr[0] + ' ' + pr[1]] : pr).forEach((tx) => { b += text([30, yy + 3.5], tx, { size: 9.5, weight: 700, fill: P.ink, anchor: 'start' }); yy += 19; });
       });
     }
-    b += text([8, 15], R.board + ' · ' + R.n + ' risers de ' + inch(R.r) + ' · ' + R.treadsCut + ' treads de ' + inch(R.t), { size: 10.5, weight: 800, fill: P.ink, anchor: 'start', mono: false });
+    b += text([8, 15], R.board + ' · ' + R.n + ' risers de ' + inch(R.r) + ' · ' + (R.treadsCut === 1 ? '1 tread' : R.treadsCut + ' treads') + ' de ' + inch(R.t), { size: 10.5, weight: 800, fill: P.ink, anchor: 'start', mono: false });
     return svgWrap(W, H, P, b, 'Escalera 2D: el stringer ' + R.board);
   }
 
@@ -475,10 +476,10 @@
 
       b += dimLine(T([-10, 0, Wd + 10]), T([-10, G.finishTop, Wd + 10]), 'Rise ' + ftin(R.rise), P, { size: 10 });
       b += dimLine(T([G.on ? -G.rt : 0, 0, -10]), T([G.on ? G.xTop : R.run, 0, -10]), 'Run ' + ftin(R.run), P, { size: 10 });
-      const kT = Math.max(2, Math.round(G.m * 0.55));
-      const v = [kT * G.t, kT * G.r - G.d];
+      const kT = muescaDeLaGarganta(G.m, Math.round(G.m * 0.55));
+      const v = [(kT || 0) * G.t, (kT || 0) * G.r - G.d];
       const nl = Math.hypot(G.slope, 1), foot = [v[0] + G.slope / nl * R.throat, v[1] - 1 / nl * R.throat];
-      b += dimLine(T([v[0], v[1], 0]), T([foot[0], foot[1], 0]), '', P, { color: P.craft });
+      if (kT != null) b += dimLine(T([v[0], v[1], 0]), T([foot[0], foot[1], 0]), '', P, { color: P.craft });
       const fp = T([foot[0], foot[1], 0]);
 
       const dimBox = (a, bq, txt, size) => { let ang = Math.atan2(bq[1] - a[1], bq[0] - a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180; return boxOf([(a[0] + bq[0]) / 2, (a[1] + bq[1]) / 2], labelW(txt, size), size + 6, ang, 'middle'); };
@@ -493,7 +494,7 @@
         return null;
       };
       const gTxt = 'garganta ' + inch(R.throat) + ' · framing', gW = labelW(gTxt, 9.5);
-      const gc = place([[fp[0] + 6, fp[1] + 12, 'start'], [fp[0] - 6, fp[1] + 12, 'end'], [fp[0] + 6, fp[1] - 12, 'start'], [Wpx - 6 - gW, fp[1] + 12, 'start'], [Wpx - 6 - gW, fp[1] + 30, 'start'], [Wpx - 6 - gW, chipsTop - 12, 'start'], [Wpx - 6 - gW, 32, 'start'], [Wpx - 6 - gW, 50, 'start'], [6, 14, 'start']], gW, 15.5);
+      const gc = kT == null ? null : place([[fp[0] + 6, fp[1] + 12, 'start'], [fp[0] - 6, fp[1] + 12, 'end'], [fp[0] + 6, fp[1] - 12, 'start'], [Wpx - 6 - gW, fp[1] + 12, 'start'], [Wpx - 6 - gW, fp[1] + 30, 'start'], [Wpx - 6 - gW, chipsTop - 12, 'start'], [Wpx - 6 - gW, 32, 'start'], [Wpx - 6 - gW, 50, 'start'], [6, 14, 'start']], gW, 15.5);
       if (gc) b += label([gc[0], gc[1]], gTxt, P, { size: 9.5, fill: R.band === 'ideal' ? P.ok : P.craft, anchor: gc[2] });
       const mid = T([G.t * 4, G.r * 4 - G.d, 0]);
       const rtTxt = 'riser ' + inch(R.r) + ' · tread ' + inch(R.t), rtW = labelW(rtTxt, 9.5);
