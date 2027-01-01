@@ -107,15 +107,15 @@
 
   /* ── LA GARGANTA: la firma de la página ── */
   .garganta { border-radius: 14px; margin-top: 1rem; border: 1.5px solid; overflow: hidden; background: white; }
-  .garganta.ideal { border-color: var(--ok); } .garganta.aguas { border-color: var(--warn); } .garganta.corta { border-color: var(--bad); }
+  .garganta.ideal { border-color: var(--ok); } .garganta.corta { border-color: var(--bad); }
   .garganta .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: .85rem .95rem .2rem; flex-wrap: wrap; }
   .garganta .t { font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
-  .garganta.ideal .t { color: var(--ok); } .garganta.aguas .t { color: var(--warn); } .garganta.corta .t { color: var(--bad); }
+  .garganta.ideal .t { color: var(--ok); } .garganta.corta .t { color: var(--bad); }
   .garganta .val { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 700; line-height: 1; }
   .garganta .b { padding: .15rem .95rem .2rem; font-size: .95rem; }
   .meter { position: relative; margin: .9rem .95rem .3rem; height: 12px; border-radius: 999px; display: flex; overflow: hidden; }
   .meter i { display: block; height: 100%; }
-  .meter .z1 { background: var(--bad); opacity: .85; } .meter .z2 { background: #e0a526; } .meter .z3 { background: var(--ok); opacity: .9; }
+  .meter .z1 { background: var(--bad); opacity: .85; } .meter .z3 { background: var(--ok); opacity: .9; }
   .meter-wrap { position: relative; }
   .meter-pin { position: absolute; top: -6px; width: 3px; height: 24px; background: var(--cafe-800); border-radius: 2px; transform: translateX(-1.5px); }
   .meter-pin::after { content: ""; position: absolute; top: -6px; left: -5px; border: 6.5px solid transparent; border-top-color: var(--cafe-800); }
@@ -337,10 +337,10 @@
       <div class="head"><div class="t" id="gT">Garganta</div><div class="val" id="gV">—</div></div>
       <div class="b" id="gB"></div>
       <div class="meter-wrap">
-        <div class="meter" aria-hidden="true"><i class="z1" style="width:43.75%"></i><i class="z2" style="width:18.75%"></i><i class="z3" style="width:37.5%"></i></div>
+        <div class="meter" aria-hidden="true"><i class="z1" style="width:62.5%"></i><i class="z3" style="width:37.5%"></i></div>
         <div class="meter-pin" id="gPin" style="left:50%"></div>
       </div>
-      <div class="meter-lab" aria-hidden="true"><span style="left:43.75%">3½"</span><span style="left:62.5%">5"</span></div>
+      <div class="meter-lab" aria-hidden="true"><span style="left:62.5%">5"</span></div>
       <a class="lesson" href="blog/stair-stringer-throat-depth.html">¿Por qué 5"? La lección de la garganta</a>
     </div>
 
@@ -398,8 +398,8 @@
   <p>Hecha por un framero de Idaho, pa' frameros de todos lados.</p>
 </footer>
 
-<script src="/assets/js/escaleras-cuenta.js?v=2"></script>
-<script src="/assets/js/diagramas_439.js"></script>
+<script src="/assets/js/escaleras-cuenta.js?v=3"></script>
+<script src="/assets/js/diagramas_439.js?v=2"></script>
 <script>
 (function () {
   var E = window.FrameCoreEscaleras, D = window.FC439;
@@ -547,13 +547,11 @@
       $('mStr').textContent = FT(res._cortado);
       var band = res.throatBand, th = E.gargantaAPintar(res.throat);
       gBox.className = 'garganta ' + band;
-      $('gT').textContent = band === 'ideal' ? 'Garganta — como debe ir' : band === 'aguas' ? 'Garganta — aguas' : 'Garganta — stringer comprometido';
+      $('gT').textContent = band === 'ideal' ? 'Garganta — como debe ir' : 'Garganta — va corta';
       $('gV').textContent = F(th);
       $('gB').textContent = band === 'ideal'
         ? 'Te quedan ' + F(th) + ' de stringer. El framing pide 5" y ahí la traes: la tabla aguanta lo que tiene que aguantar.'
-        : band === 'aguas'
-        ? 'Te quedan ' + F(th) + ' de stringer. Aguanta —el mínimo son 3½"— pero el framing pide 5" y vas abajo. Con tabla más ancha o un tread menos hondo la recuperas.'
-        : 'Te quedan ' + F(th) + ' de stringer: abajo de los 3½" que es lo mínimo que aguanta. Súbele de tabla (2x12 o 2x14) antes de cortar — así el stringer queda flaco donde más carga.';
+        : 'Te quedan ' + F(th) + ' de stringer y el framing pide 5". Así queda flaco donde más carga. Súbele de tabla antes de cortar.';
       $('gPin').style.left = Math.max(0, Math.min(100, th / 8 * 100)) + '%';
       gBox.style.display = '';
       var Wst = Math.max(320, Math.min(720, Math.round($('stage').clientWidth || 680)));

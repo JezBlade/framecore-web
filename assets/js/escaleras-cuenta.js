@@ -9,8 +9,7 @@
 
   // Los números de la app.
   var MAX_RISER = 7.75;            // maxRiserHeight
-  var MIN_THROAT = 3.5;            // minThroat: el mínimo que aguanta el stringer (framing)
-  var IDEAL_THROAT = 5.0;          // idealThroat
+  var IDEAL_THROAT = 5.0;          // idealThroat: lo que pide el framing, y es la única raya
   var MIN_HEADROOM = 80.0;         // 6' 8", a plomo desde la línea de las noses
   var MAX_FINISHED_VARIATION = 0.375;
   var RISER_IDEAL = { desde: 7.0, hasta: 7.5 };   // el riser cómodo; el código nomás pone el máximo
@@ -109,7 +108,7 @@
   }
 
   function bandaDeLaGarganta(throat) {
-    return throat >= IDEAL_THROAT ? 'ideal' : throat >= MIN_THROAT ? 'aguas' : 'corta';
+    return throat >= IDEAL_THROAT ? 'ideal' : 'corta';
   }
 
   /**
@@ -179,7 +178,7 @@
     if (boardDepth != null && treadDepth != null && treadDepth > 0) {
       var notchPerp = riser * treadDepth / Math.sqrt(riser * riser + treadDepth * treadDepth);
       throat = boardDepth - notchPerp;
-      throatOk = throat >= MIN_THROAT;
+      throatOk = throat >= IDEAL_THROAT;
       throatBand = bandaDeLaGarganta(throat);
     }
 

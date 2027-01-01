@@ -145,7 +145,7 @@
     const notchPerp = r * t / Math.hypot(r, t);
     const D = o.boardDepth;
     const throat = D - notchPerp;
-    const band = throat >= 5 ? 'ideal' : throat >= 3.5 ? 'aguas' : 'corta';
+    const band = throat >= 5 ? 'ideal' : 'corta';
     const hdr = o.headerHeight != null ? o.headerHeight : 11.25;
     return {
       rise, n, r, t, treadsCut, run, stringer, D, board: o.boardLabel || 'Rim 11⅞',
@@ -303,7 +303,8 @@
     const nl = Math.hypot(G.slope, 1);
     const footT = [vT[0] + G.slope / nl * R.throat, vT[1] - 1 / nl * R.throat];
     const fp = p(footT);
-    const thTxt = 'garganta ' + inch(R.throat) + (R.band === 'ideal' ? ' · como debe ir' : R.band === 'aguas' ? ' · aguas' : ' · corta');
+    const thVista = R.throat < 5 ? Math.floor(R.throat * 16 + 1e-6) / 16 : R.throat;   // que una de 4.98" no salga «5" · corta»
+    const thTxt = 'garganta ' + inch(thVista) + (R.band === 'ideal' ? ' · como debe ir' : ' · corta');
     const thW = labelW(thTxt, 9.5), thH = 15.5;
     const slTxt = 'Stringer length ' + ftin(R.stringer), slW = labelW(slTxt, 9.5), slH = 15.5;
     const runTxt = 'Run total ' + ftin(R.run), runW = labelW(runTxt, 9.5);
@@ -376,7 +377,7 @@
       b += text([c[0], c[1] + 3.4], String(tth.k), { size: 9, weight: 800, fill: lit ? P.hiOn : P.rafterOn });
     });
 
-    const thCol = R.band === 'ideal' ? P.ok : R.band === 'aguas' ? P.craft : P.warn;
+    const thCol = R.band === 'ideal' ? P.ok : P.warn;
     b += dimLine(p(vT), fp, '', P, { color: thCol });
 
     b += dimLine([padL - 16, Y(0)], [padL - 16, Y(G.finishTop)], 'Rise ' + ftin(R.rise), P, { size: 9.5 });
